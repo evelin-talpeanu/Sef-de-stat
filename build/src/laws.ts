@@ -1,6 +1,7 @@
 // lv trepte reglabile (vezi LawLv), n nume, d descriere, c cost politic, v [piață +, libertăți +], e efecte la maturitate, g reacții, i lege deja în vigoare
 import type {World,Law} from './types';
-export const CAT:Record<string,string>={eco:'Economie și muncă',soc:'Social',stat:'Stat și justiție',lib:'Libertăți',med:'Energie și mediu',ap:'Apărare și granițe'};
+import {LX} from './lawsx';
+export const CAT:Record<string,string>={eco:'Economie și muncă',soc:'Social',san:'Sănătate',teh:'Tehnologie',stat:'Stat și justiție',lib:'Libertăți',med:'Energie și mediu',ap:'Apărare și granițe'};
 const rich=(d:World,v:number)=>v>62,EU=(d:World)=>d.r==='eur'&&d.k!=='RU'&&d.k!=='BY';
 export const LAWS:Law[]=[
 {id:'progr',k:'eco',n:'Impozit progresiv',d:'Cine câștigă mult plătește un procent mai mare.',c:16,v:[-.9,.1],e:{rev:.7,g:-.1,gr_mun:3,gr_ant:-4,gr_cla:-1},g:{mun:4,ant:-6,cla:-2},i:(d,v)=>v>58&&!['RO','BG','HU','EE'].includes(d.k),no:['cota']},
@@ -36,5 +37,6 @@ export const LAWS:Law[]=[
 {id:'armob',k:'ap',n:'Serviciu militar obligatoriu',d:'Pentru toți tinerii.',c:18,lv:{u:'Cât durează',d:1,o:[{n:'6 luni',m:.55},{n:'12 luni',m:1},{n:'18 luni',m:1.35,x:{gr_tin:1.6,exp:1.5}},{n:'24 de luni',m:1.7,x:{gr_tin:2.2,exp:2}}]},v:[0,-.7],e:{rd:14,exp:.2,un:-.3,gr_tin:-6,gr_nat:3},g:{tin:-12,nat:7,pen:2},i:d=>['KR','IL','FI','AT','GR','TR','UA','RU','CH','NO','SE','DK','EE','LT','LV','SG','EG','IR','TW','KP','ER','CY','BY','AZ','AM','DZ','VN','TH','BR'].includes(d.k)},
 {id:'indap',k:'ap',n:'Industrie proprie de apărare',d:'Fabrici de muniție și drone.',c:15,lv:{u:'Cât de mare',d:1,o:[{n:'Mică',m:.5},{n:'Medie',m:1},{n:'Mare',m:1.8,x:{exp:2.1}}]},v:[-.2,-.2],e:{exp:.25,rd:8,cer:3,un:-.15,g:.08},g:{nat:6,mun:3,tin:-2},i:d=>['US','RU','CN','FR','GB','DE','IL','TR','KR','IT','SE','IN','UA','IR','KP'].includes(d.k)},
 {id:'munc',k:'ap',n:'Vize pentru muncitori străini',d:'Firmele aduc oameni de unde găsesc.',c:14,lv:{u:'Câte vize pe an',d:1,o:[{n:'Puține',m:.4},{n:'Multe',m:1},{n:'Fără plafon',m:2.2,x:{gr_nat:2.8}}]},v:[.6,.6],e:{g:.25,rev:.2,un:.1,gr_nat:-4,gr_ant:3},g:{ant:7,nat:-9,mun:-3},i:d=>['AE','QA','SA','CA','DE','KW','BH','OM','SG','AU'].includes(d.k),no:['zid']},
-{id:'zid',k:'ap',n:'Granițe închise pentru migranți',d:'Garduri, patrule, returnări rapide.',c:14,v:[0,-.9],e:{exp:.12,lib:-3,g:-.1,ord:2,gr_nat:5},g:{nat:9,tin:-5,ant:-4},i:d=>['US','HU','JP','KP','PL','IL'].includes(d.k),no:['munc'],w:{nbr:-4}}
+{id:'zid',k:'ap',n:'Granițe închise pentru migranți',d:'Garduri, patrule, returnări rapide.',c:14,v:[0,-.9],e:{exp:.12,lib:-3,g:-.1,ord:2,gr_nat:5},g:{nat:9,tin:-5,ant:-4},i:d=>['US','HU','JP','KP','PL','IL'].includes(d.k),no:['munc','integr'],w:{nbr:-4}},
+...LX
 ];

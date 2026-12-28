@@ -69,6 +69,9 @@ export interface DiaState{d:Nums;d0:Nums;k:Nums;e0:Nums;a:number;t:number;p:{r:n
 /** Cablurile submarine (cabl.ts): x capacitate pierdută, r luna reparației, sab sabotaj, by bănuitul */
 export type MarsK='orb'|'rov'|'smp'|'om'|'col'
 export interface MarsMis{k:MarsK;o:Month;l:Month;a:Month;r:Month;c:number;p:number;st:number;q?:number}
+export type AplK='un'|'gr'|'inf'|'corr'|'st';
+/** Apără legea: promisiuni pe 12 luni (p, după legea apărată) și ultimele urmări (h) */
+export interface AplState{p:Record<string,{k:AplK;m:Month;v0:number;t:number;x:Nums}>;h:{id:string;k:AplK;m:Month;ok:number}[]}
 export interface MarsState{ms:MarsMis[];d:Partial<Record<MarsK,Month>>;ai:Record<Id,{d:Partial<Record<MarsK,Month>>;t:Partial<Record<MarsK,Month>>}>;first:Partial<Record<MarsK,Id>>;col:{n:number;h:number;m0:Month}|null;sup:number;lg:{m:Month;t:string}[];cd:Month}
 export interface CbState{p:{c:number;b:number;d:number};r:{c:number;b:number};x:{c:number;b:number};t:{c:number;b:number};q:{k:'c'|'b';to:Id;m:Month}|null;u:{k:'c'|'b';by:Id;to:Id;m:Month}[];ai:Record<Id,{c:number;b:number;x:number}>;inv:{m:Month;by:Id;to:Id;k:'c'|'b'}[];h:{m:Month;n:number;g:number;st:number;to?:Id}[];cd:Nums;lg:{m:Month;t:string}[]}
 export interface FedProj{to:Id;f:'cf'|'fd'|'un';m0:Month;ref:Month;me:number;them:number;fo:Id[];a:string[];cnd:string;iv?:number;bo?:number;bm?:number}
@@ -157,7 +160,7 @@ export interface GameState{
  _tw?:TradeMemo;
  over?:{k:string;t:string;b:string;[k:string]:any}|null;
  // stările modulelor, câte una pentru fiecare fișier
- pr:President|null;ch:Record<string,Chamber>|null;co:Coalition|null;lo?:Locals;cand:Record<string,PoolSlot>;al?:Record<string,Alliance>;eu?:EuState;ep?:EpState;rz?:ResState;rx?:Record<Id,Record<string,[number|null,number|null]>>;ai:AiState;cr:Crisis[];crh:CrisisEnd[];crn:number;cg:number;un?:UnState;tk?:Record<Id,TalkRec>;og?:Org[];sx?:SecState;tz?:TreasState;dm?:DemState;bo?:BoliState;cl?:ClimaState;gv?:SocState;fr?:FrontState;nu?:AtomState;ar?:ArmState;rt?:number;st7?:StiinState;sp7?:SpatiuState;f8?:FamState;o8?:OamState;p9?:ProvState;i10?:IstState;p10?:ParlState;t11?:TranState;con?:ConState;h11?:CompState;f11?:FirmeState;e12?:ExtState;l12?:LantState;k13?:PactState;u13?:UmbraState;i13?:SpionState;r15?:RebState;c16?:BankState;b17?:BursState;cz19?:CauzState;mu20?:MuniState;mr20?:MareState;di21?:DiaState;mt25?:MarsState;cb24?:CbState;fd23?:FedState;kb22?:KablState;bx?:BudMark|null;
+ pr:President|null;ch:Record<string,Chamber>|null;co:Coalition|null;lo?:Locals;cand:Record<string,PoolSlot>;al?:Record<string,Alliance>;eu?:EuState;ep?:EpState;rz?:ResState;rx?:Record<Id,Record<string,[number|null,number|null]>>;ai:AiState;cr:Crisis[];crh:CrisisEnd[];crn:number;cg:number;un?:UnState;tk?:Record<Id,TalkRec>;og?:Org[];sx?:SecState;tz?:TreasState;dm?:DemState;bo?:BoliState;cl?:ClimaState;gv?:SocState;fr?:FrontState;nu?:AtomState;ar?:ArmState;rt?:number;st7?:StiinState;sp7?:SpatiuState;f8?:FamState;o8?:OamState;p9?:ProvState;i10?:IstState;p10?:ParlState;t11?:TranState;con?:ConState;h11?:CompState;f11?:FirmeState;e12?:ExtState;l12?:LantState;k13?:PactState;u13?:UmbraState;i13?:SpionState;r15?:RebState;c16?:BankState;b17?:BursState;cz19?:CauzState;mu20?:MuniState;mr20?:MareState;di21?:DiaState;mt25?:MarsState;ap27?:AplState;cb24?:CbState;fd23?:FedState;kb22?:KablState;bx?:BudMark|null;
  prd?:number;prk?:number;pw0:number;ngo?:number;
  opx?:{m:Month;v:number;v0:number;org:number;mv?:number;nw?:number;how?:string};fin?:number;tid?:number;ed?:number;_shm?:Month|null;_sh?:Nums;_sh0?:Id;
 }
@@ -259,7 +262,9 @@ export interface TreasState{L:TreasLoan[];id:number;p:TreasPrint[];pi:number;out
 export interface BursPf{q:number;p:number;n:string}
 export interface BursLog{m:Month;t:string}
 export interface BursCr{m:Month;x:number}
-export interface BursState{v:number;has:number;nm:string;cap0:number;est:number;cx:number;dv:number;tr:number;mo:number;wg:number;wg0:number;gr0:number;st0:number;h:number[];pf:Record<string,BursPf>;ix:number;cd:Nums;hi:BursLog[];cr:BursCr|null;op:Month;nl:number}
+export interface BursState{v:number;has:number;nm:string;cap0:number;est:number;cx:number;dv:number;tr:number;mo:number;wg:number;wg0:number;gr0:number;st0:number;h:number[];pf:Record<string,BursPf>;ix:number;cd:Nums;hi:BursLog[];cr:BursCr|null;op:Month;nl:number;
+ /** prioritate la următoarea listare; vânzări programate (luna) */
+ nx?:{id:number|string;p:number}|null;ps?:Record<string,Month>}
 
 // ---------- resurse (res) ----------
 /** n nume, u unitate pe an, ur unitatea rezervei, p mld. $ pe unitate, x costul deschiderii, t luni, m mediul, d zecimale */
@@ -386,13 +391,15 @@ export interface StiinState{t:Nums;q:StiinQ[];sh:StiinSh[];w:Record<Id,Nums>;lic
 /** [categorie, nume, producători, preț mil. $, generație, luni, loturi, anul intrării în producție]; x bonus de eficiență */
 export type ArmModel=[string,string,Id[],number,number,number,number[],number?]&{x?:number};
 /** Comandă: md modelul, q bucăți, g putere câștigată, d livrate deja, r plata pe lună */
-export interface ArmOrder{k:string;g:number;t:number;r:number;md?:string;q?:number;T?:number;d?:number}
+export interface ArmOrder{k:string;g:number;t:number;r:number;md?:string;q?:number;T?:number;d?:number;
+ /** furnizorul; luni de când contractul e blocat */
+ u?:Id;bk?:number}
 export interface ArmOwn{k:string;v:ArmModel;j:string;m:Month;x:number}
 /** Proiect de cercetare: l cât de îndrăzneț, p partenerul, ph etapa, w așteaptă o decizie */
 export interface ArmProj{id:number;k:string;l:number;n:string;p:Id|null|undefined;t:number;T:number;ph:number;c:number;w?:number}
 export interface ArmInh{k:string;q:number;t:number;T:number;d:number;a:number}
 /** n cumpărate, own modele proprii, rs cercetare, inh contracte vechi, w ce au luat alții, up întreținere, nw intrate în producție, rt retrase */
-export interface ArmState{n:Nums;own:ArmOwn[];rs:ArmProj[];inh:ArmInh[];w:Record<Id,Nums>;up:number;id:number;nw:Nums;mw?:number;rt?:Nums;mz?:Nums;rz?:Nums;wk?:ArmWork[];ra?:number;sv?:number}
+export interface ArmState{n:Nums;/** bucăți comandate ca înlocuire a pierderilor */rep?:Nums;own:ArmOwn[];rs:ArmProj[];inh:ArmInh[];w:Record<Id,Nums>;up:number;id:number;nw:Nums;mw?:number;rt?:Nums;mz?:Nums;rz?:Nums;wk?:ArmWork[];ra?:number;sv?:number}
 
 // ---------- rebeli și războaie civile (reb) ----------
 export type RebK='sep'|'guv'|'gri';

@@ -168,6 +168,7 @@ export const retW=(s:GameState,k:string,q:number,way:string,to?:Id)=>{
   if(!to||!D[to]||to===s.me||!s.C[to]||s.C[to].dead)return'Alege un cumpărător valid.';
   if(G.atWar(s,s.me,to))return`Ești în război cu ${N(to)}.`;
   if(s.san[s.me+'>'+to])return`${N(to)}: ai sancțiuni active împotriva acestei țări.`;
+  if(G.SN.armE(s,to,s.me))return`${N(to)} ${V(to,'are','au')} embargo pe arme împotriva ta: nu cumpără de la tine.`;
   if((v[2]||[]).includes(to))return`${N(to)} ${V(to,'produce','produc')} deja acest model.`;
   const r=rel(s,s.me,to);
   if(r<=5)return`Relația cu ${N(to)} e ${nf(r)}, ar trebui peste 5.`;

@@ -153,11 +153,16 @@ const shareCount = (st: StiinState | undefined, k: string) => {
 
 const spread = (s: GameState, k: string) => clamp(1 - shareCount(s.st7, k) * 0.055, 0.45, 1);
 const isShared = (st: StiinState | undefined, k: string) => !!st?.sh?.some(x => x.k === k);
+// partenerul grăbește cercetarea cu 25% până la 50%, după relație (26 abia trece, 85 și peste dă tot)
+export const SH_PC = 2;
+export const partner = (s: GameState, k: string): Id | null => s.st7?.sh?.find(x => x.k === k)?.i ?? null;
+export const boost = (s: GameState, i: Id) => 0.25 + 0.25 * clamp((rel(s, s.me, i) - 25) / 60, 0, 1);
 
 export const effCost = (s: GameState, k: string) => {
   const t = TE[k];
   if (!t) return 1;
-  return t.c * spread(s, k) * (isShared(s.st7, k) ? 0.5 : 1);
+  const p = partner(s, k);
+  return t.c * spread(s, k) / (p ? 1 + boost(s, p) : 1);
 };
 
 export const ensure = (s: GameState): StiinState => {
@@ -447,7 +452,7 @@ export const shareWhy = (s: GameState, k: string, i: Id) => {
   if (known(s, k)) return 'Este deja cunoscută.';
   const st = s.st7;
   if (st?.lic?.[k] != null) return `Licența ajunge în ${dateOf(st!.lic[k])}.`;
-  if (isShared(st, k)) return 'Este deja un proiect comun.';
+  if (partner(s, k) === i) return `${N(i)} este deja partenerul tău.`;
   const running = !!st?.q?.some(x => x.k === k);
   if (!running && (st?.q?.length || 0) >= 3) return 'Poți cerceta cel mult trei tehnologii odată.';
   if (!running) {
@@ -455,7 +460,7 @@ export const shareWhy = (s: GameState, k: string, i: Id) => {
     if (nd) return nd;
   }
   if (!shWith(s, k).includes(i)) return `${N(i)}: nu este disponibil ca partener.`;
-  if (s.pc < 5) return 'Ai nevoie de 5 capital politic.';
+  if (s.pc < SH_PC) return `Ai nevoie de ${SH_PC} capital politic.`;
   return '';
 };
 
@@ -463,14 +468,26 @@ export const share = (s: GameState, k: string, i: Id) => {
   const w = shareWhy(s, k, i);
   if (w) return w;
   const st = ensure(s);
-  s.pc = clamp(s.pc - 5);
+  s.pc = clamp(s.pc - SH_PC);
   if (!st.q.some(x => x.k === k)) st.q.push({k, p: 0});
+  const old = partner(s, k);
+  st.sh = st.sh.filter(x => x.k !== k);
   st.sh.push({i, k, m: s.m});
   const o = why(`Proiect comun de cercetare: ${TE[k].n}`);
-  addRel(s, s.me, i, 5);
+  addRel(s, s.me, i, 4);
   why(o);
-  G.news(s, `Cercetare comună: ${TE[k].n}`, `Partener: ${N(i)}. Costul și durata se reduc la jumătate.`, {me: 1, c: i});
-  return `Proiectul comun cu ${N(i)} a început: ${TE[k].n}. Costul și timpul se înjumătățesc.`;
+  const b = Math.round(boost(s, i) * 100);
+  G.news(s, `Cercetare comună: ${TE[k].n}`, `Partener: ${N(i)}${old ? `, în locul ${N(old)}` : ''}. Merge cu ${b}% mai repede, iar tehnologia ajunge la amândouă țările deodată.`, {me: 1, c: i});
+  return `${old ? 'Partener schimbat' : 'Proiect comun'}: ${N(i)}. ${TE[k].n} merge cu ${b}% mai repede, cât timp relația rămâne la fel.`;
+};
+
+export const unshare = (s: GameState, k: string) => {
+  if (s.op) return OPP_MSG;
+  const p = partner(s, k);
+  if (!p) return 'Nu ai partener pentru tehnologia asta.';
+  const st = ensure(s);
+  st.sh = st.sh.filter(x => x.k !== k);
+  return `${TE[k].n} merge mai departe fără ${N(p)}.`;
 };
 
 const techRank = (s: GameState) => {
@@ -539,6 +556,7 @@ const finish = (s: GameState, k: string, fromLic: boolean) => {
       const o = why(`Ați finalizat împreună: ${t.n}`);
       addRel(s, s.me, sh.i, 6);
       why(o);
+      G.news(s, `${N(sh.i)} are și ea: ${t.n}`, 'Proiectul comun s-a încheiat în aceeași lună pentru amândouă țările.', {me: 1, c: sh.i});
     }
   }
   if (t.tier >= 3) G.mood(s, {tin: 1.5, cla: 1, ant: 1});

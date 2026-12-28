@@ -9,7 +9,7 @@ export const EUR0=S3('AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI E
 const PRZ='LT GR IT LV LU NL SK MT EE BG AT RO FI HR DE PT SI FR CZ SE ES BE HU PL DK CY IE'.split(' ').map(k=>K3[k]);
 export const CAND:Nums={MNE:78,ALB:62,MDA:48,UKR:46,SRB:48,MKD:42,BIH:22},CR:Nums={MNE:1.3,ALB:1.1,MDA:1,UKR:1,SRB:.35,MKD:.5,BIH:.35};
 export const TC0=S3('GB CH NO IS LI JP KR CA VN SG NZ CL MX PE CO EC ZA TR UA GE MD RS AL ME MK BA XK MA TN EG JO IL KE');
-const PW=['ctrlj','presa','supra'];
+const PW=['ctrlj','presa','supra','mand','ong'];
 export const inEU=(s:GameState,i=s.me)=>s.bl.UE.includes(i);
 export const mem=(s:GameState,f:(i:Id)=>any=()=>1)=>s.bl.UE.filter(i=>!s.C[i].dead&&f(i));
 const avg=(s:GameState)=>{const L=mem(s);return sum(L,i=>s.C[i].gdp)/Math.max(.001,sum(L,i=>s.C[i].pop))};

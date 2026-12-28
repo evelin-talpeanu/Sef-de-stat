@@ -13,7 +13,7 @@ export const KD:Record<string,{n:string;w:number;z:number;d:string}>={
  teh:{n:'Tehnologie',w:.2,z:.15,d:'Cipuri, utilaje și programe nu mai pleacă spre ei'},
  tra:{n:'Porturi și zboruri',w:.13,z:.14,d:'Navele și avioanele lor ocolesc țara ta'},
  met:{n:'Metale',w:.12,z:.12,d:'Oțelul, aluminiul și cuprul nu mai trec granița'},
- arm:{n:'Armament',w:.05,z:.05,d:'Armata lor primește mai greu piese și muniție'},
+ arm:{n:'Armament',w:.05,z:.05,d:'Nu le vinzi arme și nu cumperi de la ei. Armata lor primește mai greu piese și muniție'},
  lux:{n:'Bunuri de lux',w:.04,z:.04,d:'Economia lor aproape că nu simte'},
  viz:{n:'Vize și conturi',w:.03,z:.01,d:'Oficialii lor nu mai pot veni și nu își mai pot folosi conturile la tine'}};
 export const KK=Object.keys(KD);
@@ -22,8 +22,12 @@ const sells=(s:GameState,b:Id)=>{const q=G.resOf(s,b);return((q[0][0]-q[0][1])*.
 export const expo=(s:GameState,a:Id,b:Id)=>G.trade(s,a,b);
 export const kw=(s:GameState,k:string,a:Id,b:Id)=>k==='ene'&&sells(s,b)?.38:k==='ban'?clamp(.14+expo(s,a,b)*1.3,.14,.42):k==='pia'?clamp(.03+expo(s,a,b)*1.6,.03,.5):KD[k].w;
 export const wt=(s:GameState,a:Id,b:Id,L:string[])=>+sum(L,k=>kw(s,k,a,b)).toFixed(3);
-// țara lovită se obișnuiește: în trei ani efectul scade la jumătate
-export const ad=(s:GameState,k:string)=>{const e=s.sk?.[k];return e?clamp(1-(s.m-(e.w0??e.m))/72,.5,1):1};
+// contrabanda: marfa ocolește sancțiunile prin vecinii care nu sancționează și pe mare. Cu cât mai mulți vecini se alătură, cu atât trece mai puțin
+export const leak=(s:GameState,b:Id)=>{const L=D[b].b.filter(j=>s.C[j]&&!s.C[j].dead);const sea=L.length?.25:.6,o=L.length?L.filter(j=>!s.san[j+'>'+b]&&!(s.un?.sn?.[b])).length/L.length:0;return +clamp(sea+.75*o-(s.un?.sn?.[b]?.25:0),.15,1).toFixed(3)};
+// țara lovită se obișnuiește prin contrabandă: cu toate granițele deschise, în trei ani efectul scade la jumătate; cu vecinii alături, mult mai încet
+export const ad=(s:GameState,k:string)=>{const e=s.sk?.[k];return e?clamp(1-(s.m-(e.w0??e.m))/72*leak(s,k.slice(4)),.5,1):1};
+// embargo pe arme de la a spre b: nici vânzări, nici cumpărări între ei
+export const armE=(s:GameState,a:Id,b:Id)=>!!s.san[a+'>'+b]&&(ensure(s)[a+'>'+b]?.k.includes('arm')??true);
 export const ensure=(s:GameState):Record<SanKey,SanPack>=>s.sk??={};
 export const of=(s:GameState,a:Id,b:Id)=>s.san[a+'>'+b]?ensure(s)[a+'>'+b]||null:null;
 // cât te costă pe tine o sancțiune pusă de tine, față de un pachet general
@@ -66,6 +70,8 @@ export const lift=(s:GameState,a:Id,b:Id)=>{const k=a+'>'+b;if(!s.san[k])return 
 // ---------- luna ----------
 export const step=(s:GameState)=>{const K=ensure(s);for(const k in K)if(!s.san[k])delete K[k];
  for(const k in K){const e=K[k],a=k.slice(0,3),b=k.slice(4),c=s.C[b],met=CD[e.c]?.met(s,a,b,e);if(c.dead||s.C[a].dead){delete s.san[k];delete K[k];continue}
+  {const pb=c.pup||c.own,pa=s.C[a].pup||s.C[a].own,why2=pb&&(pb===a||!s.san[a+'>'+pb]&&rel(s,a,pb)>20)?`${N(b)} e acum condusă din ${N(pb)}`:pa&&pa!==b&&!s.san[pa+'>'+b]?`${N(a)} urmează acum linia ${N(pa)}`:'';
+   if(why2){delete s.san[k];delete K[k];if(a===s.me||b===s.me)G.news(s,`Sancțiuni ridicate: ${N(a)} și ${N(b)}`,why2+'.',{me:1,c:a===s.me?b:a});continue}}
   if(e.fo){if(s.m<e.fo){if(s.m>e.m)follow(s,k,e,a,b)}else delete e.fo}if(s.C[a].gdp>150)dodge(s,e,a,b);
   if(e.k.includes('arm')){c.mw=clamp(c.mw-.0015,.55,1.8)}
   if(b!==s.me&&e.k.includes('ban')&&s.ai.W[b])s.ai.W[b].ip+=.03*clamp(s.C[a].gdp/8000,.05,1);

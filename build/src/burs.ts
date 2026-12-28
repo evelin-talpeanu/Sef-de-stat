@@ -77,6 +77,8 @@ export const step = (s:GameState) => {
     G.news(s, `Statul pierde banii din ${b.pf[id].n}`, `Firma s-a închis. Pachetul costase ${M(b.pf[id].p)}.`, {me: 1});
     delete b.pf[id];
   }
+  runPrio(s, b);
+  runSells(s, b);
   b.h.push(r3(index(s)));
   if (b.h.length > 72) b.h.shift();
 };
@@ -111,6 +113,34 @@ export const ipo = (s:GameState, id:number|string, p:number) => {
   return `${f.n} e la bursă. Ai încasat ${M(x)}.`;
 };
 
+// prioritate: compania intră singură la bursă când se termină pauza de trei luni
+export const prioWhy = (s:GameState, id:number|string, p:number) => {
+  const b = getB(s) || ensure(s);
+  if (s.op) return OP;
+  if (!b.has) return 'Țara nu are încă o bursă.';
+  const f = SF.get(s, id);
+  if (!f) return 'Compania nu există.';
+  if (f.sh < 99.5) return 'Compania are deja acționari privați.';
+  if (!LS.includes(p)) return 'Alege 10%, 25% sau 49%.';
+  if (b.nx && String(b.nx.id) === String(id) && b.nx.p === p) return 'E deja următoarea pe listă.';
+  return '';
+};
+export const prio = (s:GameState, id:number|string, p:number) => {
+  const w = prioWhy(s, id, p);
+  if (w) return w;
+  const b = ensure(s), f = SF.get(s, id)!;
+  b.nx = {id, p};
+  return `${f.n} intră prima la bursă, cu ${p}%, în ${dateOf(Math.max(s.m + 1, b.cd.ipo || 0))}, dacă ai atunci 5 capital politic.`;
+};
+export const unprio = (s:GameState) => { const b = ensure(s); if (!b.nx) return 'Nu e nicio companie în așteptare.'; b.nx = null; return 'Nicio companie nu mai are prioritate.'; };
+const runPrio = (s:GameState, b:BursState) => {
+  if (!b.nx || s.op || (b.cd.ipo || 0) > s.m) return;
+  const {id, p} = b.nx, f = SF.get(s, id);
+  if (!f || f.sh < 99.5) { b.nx = null; return; }
+  if (s.pc < 5) { if (!b.cd.nxw || b.cd.nxw < s.m) { b.cd.nxw = s.m + 3; G.news(s, `${f.n} așteaptă listarea`, 'Lipsește capitalul politic pentru vot (5).', {me: 1}); } return; }
+  b.nx = null; ipo(s, id, p);
+};
+
 // ---------- pachete în firme private ----------
 export const market = (s:GameState) => { const b = getB(s) || ensure(s); return firms(s).filter(f => !f.fo).sort((x, y) => y.v - x.v).slice(0, 8).map(f => ({...f, own: b.pf[f.id]?.q || 0})); };
 export const stE = (s:GameState, id:number|string, q = 10) => { const f = firms(s).find(x => String(x.id) === String(id)); return f ? r3(Math.max(1e-6, f.v * q / 100 * mk(s))) : 0; };
@@ -134,11 +164,20 @@ export const buy = (s:GameState, id:number|string) => {
   log(b, s.m, `Cumpărat 10% din ${f.n}`);
   return `Statul are acum ${e.q}% din ${f.n}.`;
 };
-export const sellWhy = (s:GameState, id:number|string) => s.op ? OP : !(getB(s) || ensure(s)).pf[id] ? 'Statul nu are acțiuni aici.' : '';
+export const sellWhy = (s:GameState, id:number|string) => { const b = getB(s) || ensure(s); return s.op ? OP : !b.pf[id] ? 'Statul nu are acțiuni aici.' : b.ps?.[id] != null ? `Vânzarea e deja programată pentru ${dateOf(b.ps[id])}.` : ''; };
+export const sellE = (s:GameState, id:number|string) => { const e = (getB(s) || ensure(s)).pf[id]; return e ? r3(stE(s, id, e.q) * .98) : 0; };
 export const sell = (s:GameState, id:number|string) => {
   const w = sellWhy(s, id);
   if (w) return w;
+  const b = ensure(s), e = b.pf[id];
+  (b.ps ??= {})[id] = s.m + 1;
+  return `Vânzarea pentru ${e.n} se face în ${dateOf(s.m + 1)}, la prețul de atunci. Acum ar fi ≈ ${M(sellE(s, id))}.`;
+};
+export const unsell = (s:GameState, id:number|string) => { const b = ensure(s); if (b.ps?.[id] == null) return 'Nu e nicio vânzare programată aici.'; delete b.ps[id]; return `Ai anulat vânzarea pentru ${b.pf[id]?.n || 'pachet'}.`; };
+const runSells = (s:GameState, b:BursState) => { for (const id of Object.keys(b.ps || {})) if (b.ps![id] <= s.m) { delete b.ps![id]; if (b.pf[id] && !s.op) sellNow(s, id); } };
+const sellNow = (s:GameState, id:number|string) => {
   const b = ensure(s), e = b.pf[id], x = r3(stE(s, id, e.q) * .98), d = x - e.p;
+  G.news(s, `Statul a vândut acțiunile din ${e.n}`, `Încasat ${M(x)}, ${d >= 0 ? 'cu ' + M(d) + ' mai mult' : 'cu ' + M(-d) + ' mai puțin'} decât a plătit.`, {me: 1});
   G.earn(s, x, 'adm', 'Acțiuni vândute: ' + e.n);
   delete b.pf[id];
   log(b, s.m, `Vândut ${e.n}`);
@@ -149,7 +188,10 @@ export const sellIx = (s:GameState) => { const w = sellIxWhy(s); if (w) return w
 
 // ---------- bursă nouă ----------
 export const newX = (s:GameState) => r3(Math.max(1e-4, G.gd(s) * .0008));
-export const newWhy = (s:GameState) => { const b = getB(s) || ensure(s); return s.op ? OP : b.has ? 'Țara are deja bursă.' : b.op ? `Se deschide în ${dateOf(b.op)}.` : s.pc < 6 ? 'Ai nevoie de 6 capital politic.' : ''; };
+// firme locale destul de mari ca să se listeze: companiile de stat întregi și firmele private cu capital de acasă
+export const QMIN = (s:GameState) => G.gd(s) * .0001;
+export const qual = (s:GameState) => [...cand(s).map((f:any) => f.n as string), ...firms(s).filter(f => !f.fo && f.v > QMIN(s)).map(f => f.n as string)];
+export const newWhy = (s:GameState) => { const b = getB(s) || ensure(s), n = qual(s).length; return s.op ? OP : b.has ? 'Țara are deja bursă.' : b.op ? `Se deschide în ${dateOf(b.op)}.` : n < 2 ? `Îți trebuie cel puțin două firme locale destul de mari ca să se listeze. Acum ${n === 1 ? 'e una' : 'nu e niciuna'}.` : s.pc < 6 ? 'Ai nevoie de 6 capital politic.' : ''; };
 export const found = (s:GameState) => { const w = newWhy(s); if (w) return w; const b = ensure(s); s.pc = clamp(s.pc - 6); G.pay(s, newX(s), 'adm', 'Înființarea bursei'); b.op = s.m + 12; log(b, s.m, 'Legea bursei a trecut'); return `Bursa se deschide în ${dateOf(b.op)}.`; };
 
 export const EVS:Record<string,Ev> = {
