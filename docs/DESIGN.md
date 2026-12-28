@@ -9,7 +9,7 @@ O cameră de comandă noaptea, cu globul în mijloc. Aceeași familie cu Media M
 | Text pe galben sau pe selecția deschisă | `--on` | #0b1a2b |
 | Fondul panourilor, fundalul paginii | `--bg` | #0e1d30, #060f1c |
 | Bara de sus, meniul, știrile | `--dk`, `--dk2` | #0b1a2b, #1d3650 |
-| Accent: țara ta, acțiunea principală, grupul deschis | `--sun`, `--sun2` | #ffd23f, #ffdf73 |
+| Accent: țara ta, acțiunea principală, grupul deschis | `--sun`, `--sun2` | #efc55c, #f7d584 |
 | Cărți și butoane | `--soft`, `--soft2` | #172b42, #22394f |
 | Butonul ales dintr-un `.seg` | `--sel` | #e3edf5 |
 | Câmpuri | `--inp` | #0a1828 |
@@ -27,7 +27,14 @@ Pe galben, textul e mereu `--on`. Culoarea nu e niciodată singurul semn: are al
 Big Shoulders (`--d`) pentru titluri și cifre mari, Figtree (`--b`) pentru rest. Ambele sunt incluse în fișier.
 
 ## Forme și mișcare
-Colțuri de 8px la butoane, 10 până la 12px la panouri. Ținte de cel puțin 40px. La apăsare butonul se strânge imediat și revine cu arc; ferestrele cresc din loc; cifrele se rostogolesc. Cu „mișcare redusă” rămân doar treceri scurte.
+Stratul „cabinet” de la finalul `style.css` dă regulile de mai jos; ecranele noi le moștenesc.
+- Colțuri: `--r1` 6px (butoane în `.seg`), `--r2` 8px (butoane, câmpuri), `--r3` 10px (cărți, panouri). Ferestre 14px.
+- Muchii de 1px (`--hair`, la trecere `--hair2`) și o lumină fină sus (`--sheen`). Cărțile au fondul `--card`. Fără contururi groase.
+- Mărimi: text 14,5px; titluri 23 și 17px; titlul unei cărți e Figtree 700 de 14,5px, nu Big Shoulders. Big Shoulders rămâne pentru titlurile de ecran și de fereastră.
+- Butoane: 40px înălțime; `.sm` și `.seg` arată de 32px pe calculator, cu zona de clic întinsă la 40px. Pe telefon au 40px.
+- Un singur buton auriu (`.go`) pe ecran sau fereastră.
+
+La apăsare butonul se strânge imediat și revine cu arc; ferestrele cresc din loc; cifrele se rostogolesc. Cu „mișcare redusă” rămân doar treceri scurte.
 
 ## Ecrane
 Globul umple fereastra și nu se redesenează niciodată odată cu restul; tot ce e peste el stă în `.sh`.
