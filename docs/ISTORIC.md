@@ -336,3 +336,7 @@ Reparații în războaie lungi (`engine.ts`): după 6 luni de război, fiecare p
 Tehnică lipsă (`Y.gaps`, `Y.refill`): sub 93% tehnică funcțională, ecranele Arsenal și Războaie arată modelele lipsă și un buton care comandă tranșele necesare, cât permit cele șase comenzi și avansul. Ce e deja comandat ca înlocuire nu se cere a doua oară (`ar.rep`, se șterge la refacerea completă).
 
 Jocul nu are divizii, escadrile sau baze militare, deci punctele despre unități, baze, capete de pod și infanterie din lista de referință nu au fost făcute. Test: `node t/razb.mjs`.
+
+## Legi noi (28 decembrie 2026)
+
+Livrat: 54 de legi în plus, 88 în total, în `src/lawsx.ts` (același format ca în `laws.ts`), cu două categorii noi, Sănătate și Tehnologie. Fiecare are un dezavantaj: cost la buget, creștere mai mică, un grup supărat, o condiție de regim sau atingerea statului de drept. `mand` (fără limită de mandate) și `ong` (registrul „agenți străini”) intră în grija Comisiei Europene, ca presa și judecătorii. Efectele sunt estimări de joc, iar listele de țări unde o lege e deja în vigoare sunt ≈, din memorie, nu verificate una câte una. Fără legi care dublează Culisele (declarații de avere, lobby, avertizori, procurori). Test: `node t/legi.mjs`.

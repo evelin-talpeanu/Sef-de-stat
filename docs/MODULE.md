@@ -4,7 +4,7 @@
 
 ## Nucleu
 - `engine.ts`: pornire, `luna()` (ordinea lunii), economia, războaiele, evenimentele. `base.ts`: nume, relații, formatare, `rnd`. `types.ts`: forma stării (`GameState`).
-- `events.ts`: deciziile `{t,b,r,a,o:[[nume,detaliu,efect]]}`; se pun în coadă cu `s.q.push({k})`. `laws.ts`: legile; cele cu `lv` au trepte reglabile (`lvI`, `lvM`, `lawK`, `amendLaw` în `engine.ts`; starea în `s.llv`, `s.llp`).
+- `events.ts`: deciziile `{t,b,r,a,o:[[nume,detaliu,efect]]}`; se pun în coadă cu `s.q.push({k})`. `laws.ts` și `lawsx.ts`: legile; cele cu `lv` au trepte reglabile (`lvI`, `lvM`, `lawK`, `amendLaw` în `engine.ts`; starea în `s.llv`, `s.llp`).
 - `cauz.ts` CA (cz19): raportul lunar. `editor.ts`: editorul din joc.
 
 ## Politică
