@@ -63,7 +63,7 @@ export const rule = (s: GameState, tg?: number | null) => {
 };
 const press = (s: GameState, x: BankState) => { // cât ar vrea piața să slăbească moneda, în procente
   const c = G.me(s);
-  return clamp(-1.8 * x.z + (x.st0 - c.st) * .14 + (fin(c.y, x.y0) - x.y0) * .5 + fin(s.tz?.pi) * 1.6 + (x.ind0 - x.ind) * .07 + (s.tz?.df ? 14 : 0) + x.iv + (x.reg === 'peg' ? clamp((c.inf - x.inf0) * .5, -8, 30) : 0), -35, 90);
+  return clamp(-1.8 * x.z + (x.st0 - c.st) * .14 + (fin(c.y, x.y0) - x.y0) * .5 + fin(s.tz?.pi) * 1.6 + (x.ind0 - x.ind) * .07 + (s.tz?.df ? 14 : 0) + x.iv + (G.DI?.qx(s) || 0) + (x.reg === 'peg' ? clamp((c.inf - x.inf0) * .5, -8, 30) : 0), -35, 90);
 };
 export const rate = (s: GameState) => { const x = getC(s) || ensure(s), q = cur(s.me); return q.x ? q.x * x.ppp * (1 + x.q / 100) : 0; };
 export const idx = (s: GameState) => { const x = getC(s); return x ? 100 / (x.ppp * (1 + x.q / 100)) : 100; };
@@ -130,6 +130,8 @@ export const step = (s: GameState) => {
   G.CA.mark(s, 'Banca centrală', 'Banca centrală', 'Cursul');
   x.ql = r3(x.ql + (x.q - x.ql) * .07);
   x.fx = r3(x.fx * (1 + clamp(fin(c.gr) + 1.5, -8, 10) / 1200));
+  // valuta de la cei plecați, față de pornire: o parte ajunge în rezerve
+  if (s.di21) x.fx = r3(Math.max(0, x.fx + (G.DI.fxM(s) || 0)));
   const war = s.wars.filter(w => !w.tru).length;
   x.gp = r3(clamp(x.gp * (1 + (.12 + nz(s) * 2.6 - (fin(s.wg) - x.wg0) * .25 + Math.max(0, war - 3) * .15) / 100), 900, 20000));
   x.h.push([s.m, x.r, r2(idx(s))]);

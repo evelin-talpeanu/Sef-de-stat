@@ -30,6 +30,8 @@ const CO:Record<Id,number[]>={};BZ.forEach((b,i)=>BT[b].split(' ').forEach(c=>(C
 export const coast=(i:Id)=>!!CO[i];
 // o țară fără ieșire la mare folosește portul celui mai apropiat vecin
 const PO:Record<Id,number[]>={};const port=(i:Id):number[]=>PO[i]??=CO[i]||(()=>{let L=[i];const seen=new Set(L);for(let k=0;k<4;k++){L=L.flatMap(x=>D[x].b).filter(x=>D[x]&&!seen.has(x)&&(seen.add(x),1));const c=L.filter(x=>CO[x]);if(c.length)return[...new Set(c.flatMap(x=>CO[x]))]}return[0]})();
+/** mările unei țări (sau ale vecinului prin care iese la mare) și dacă are țărm propriu */
+export const seasOf=(i:Id)=>({s:port(i).map(x=>BZ[x]),own:!!CO[i]});
 const TB=new Map<number,{d:Float64Array;u:Int32Array}>(),NB=BZ.length;
 const tab=(mask:number)=>{let t=TB.get(mask);if(t)return t;const d=new Float64Array(NB*NB).fill(Infinity),u=new Int32Array(NB*NB);for(let i=0;i<NB;i++)d[i*NB+i]=900;
  for(const[a,b,q,k]of DR){if(k!=null&&mask>>k&1)continue;const x=BZ.indexOf(a),y=BZ.indexOf(b);if(q<d[x*NB+y]){d[x*NB+y]=d[y*NB+x]=q;u[x*NB+y]=u[y*NB+x]=k==null?0:1<<k}}

@@ -43,7 +43,7 @@ export const bT=(s:GameState):Nums=>{const c=G.me(s),o:Nums={},z=1+(s.oil/91-1)*
  return o};
 
 // ---------- cursul: cât ar vrea piața să slăbească moneda ----------
-const qT=(s:GameState,x:BankState):Term[]=>{const c=G.me(s);return[['Dobânda băncii centrale',-1.8*x.z],['Stabilitatea țării',(x.st0-c.st)*.14],['Dobânda la care se împrumută statul',((c.y??x.y0)-x.y0)*.5],['Bani tipăriți',(s.tz?.pi||0)*1.6],['Independența băncii centrale',(x.ind0-x.ind)*.07],['Plățile oprite către creditori',s.tz?.df?14:0],['Intervențiile băncii centrale',x.iv]]};
+const qT=(s:GameState,x:BankState):Term[]=>{const c=G.me(s);return[['Dobânda băncii centrale',-1.8*x.z],['Stabilitatea țării',(x.st0-c.st)*.14],['Dobânda la care se împrumută statul',((c.y??x.y0)-x.y0)*.5],['Bani tipăriți',(s.tz?.pi||0)*1.6],['Independența băncii centrale',(x.ind0-x.ind)*.07],['Plățile oprite către creditori',s.tz?.df?14:0],['Intervențiile băncii centrale',x.iv],['Banii trimiși de cei plecați',G.DI?.qx(s)||0]]};
 
 // ---------- registrul ----------
 const val=(s:GameState):CauzState['v']=>{const c=G.me(s),x=s.c16;return{g:c.gdp,i:c.inf,r:c.gr,q:x?.q??0,p:x?.ppp??1}};

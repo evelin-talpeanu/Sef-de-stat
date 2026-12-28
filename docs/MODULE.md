@@ -18,11 +18,11 @@
 
 ## Lume și armată
 - `ai.ts` A purtarea celorlalte țări (ai), `criza.ts` CZ (cr), `san.ts` SN sancțiuni, `onu.ts` UN, `talk.ts` TK convorbiri, `org.ts` OG organizații, `pact.ts` PA concesiuni (k13), `eu.ts`+`eup.ts` U Uniunea Europeană.
-- `mil.ts` Y arsenal, `retr.ts` RT scoatere din uz, `front.ts` FR fronturi, obuze (fr), `muni.ts` MU rachete, antiaeriană, drone (mu20), `mare.ts` MR strâmtori, blocade, escortă (mr20), `atom.ts` AT nuclear (nu).
+- `mil.ts` Y arsenal, `retr.ts` RT scoatere din uz, `front.ts` FR fronturi, obuze (fr), `muni.ts` MU rachete, antiaeriană, drone (mu20), `mare.ts` MR strâmtori, blocade, escortă (mr20), `cabl.ts` KB cabluri submarine (kb22), `atom.ts` AT nuclear (nu).
 
 ## Desen
 - `ui.ts`: toată interfața. Căutări utile: `const TABS`, `const GRP` (meniul), `VW.nume=` (un ecran), `nume({id})` (o fereastră, deschisă cu `open({t:'nume'})`), acțiunile se leagă prin `data-a="nume:arg"`. Ajutoare: `kv, seg, optB, hd, pl, nf, pc, M, N, act`.
-- `globe.ts` globul, `earth.ts` textura, `phar.ts` harta provinciilor, `map.ts` harta plată. Semne pe glob: `ener.ts`, `ocup.ts`, `dez.ts`, `marh.ts`. `luna.ts`: scena lunară. `face.ts`: portrete. `style.css`.
+- `globe.ts` globul, `earth.ts` textura, `phar.ts` harta provinciilor, `map.ts` harta plată. Semne pe glob: `cabh.ts` (cabluri), `ener.ts`, `ocup.ts`, `dez.ts`, `marh.ts`. `luna.ts`: scena lunară. `face.ts`: portrete. `style.css`.
 
 ## Date
 - `world.json` țări, `arm.json` arme, `tax.json`/`prop.json` taxe, `sfd.json` + `sfda/sfdb.ts` companii de stat, `rute.json` rute, `bncd.json` bănci centrale, `res.json`, `dem.json`, `prov.json`, `pol.json`, `trd.json`, `geo*.json` contururi, `date*.ts` date pe provincii. Sursele companiilor de stat: `docs/Companii-de-stat-surse.csv`.

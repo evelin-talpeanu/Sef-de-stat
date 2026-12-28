@@ -7,7 +7,7 @@ Jocul e complet jucabil și nu are nicio lucrare începută. Migrarea la TypeScr
 Loviturile în adâncime golesc depozitele adversarului, dar aproape nu mișcă frontul (România cu Ungaria: −48 față de −49 după 18 luni). Se pot întări din `muni.ts` (`mul`, `W[..].d`), cu prețul unor războaie mai scurte. Aștept răspunsul tău.
 
 ## Idei neîncepute
-Marte, arme chimice și biologice, cabluri submarine, federații de state, mai multe legi, muzică.
+Marte, arme chimice și biologice, federații de state, mai multe legi, muzică.
 Lăsate deoparte: multiplayer, portrete făcute cu AI, voci, Antarctica, criptomonede.
 
 ## Neverificat

@@ -1,5 +1,5 @@
 // Globul: sfera e WebGL2 (satelit, cer, atmosferă), țările și granițele se desenează deasupra pe un canvas 2D
-import {drawE,hitE} from './ener';import {drawD,hitD} from './dez';import {drawM,hitM} from './marh';import type {MarOpt} from './marh';export {LGD} from './dez';import {drawO,hitO} from './ocup';export {LGO} from './ocup';
+import {drawE,hitE} from './ener';import {drawD,hitD} from './dez';import {drawM,hitM} from './marh';import {drawK} from './cabh';import type {CabL} from './cabh';import type {MarOpt} from './marh';export {LGD} from './dez';import {drawO,hitO} from './ocup';export {LGO} from './ocup';
 export {LGE} from './ener';
 import G3 from './geo3.json';
 import {D,IDS,N} from './base';
@@ -18,7 +18,7 @@ type OcOpt={id:string;by:string;q:number;ced?:number|boolean;col?:string;idn?:st
 type RbOpt={id:string;n?:string[];P:[number,number,number,string?][];ks?:string[]};
 type NuOpt={id:string;n?:string;m:number;k?:number|string};
 type DzOpt={id?:number|string|null;k:string;p:number[][];r?:number;s?:number;n?:string;c?:string[]};
-type PaintOpt={me?:Id;pick?:Id;wars?:War[];en?:EnOpt|null;oc?:OcOpt[];rb?:RbOpt[];nu?:NuOpt[];dz?:DzOpt[];ash?:number;heat?:number;mr?:MarOpt[]};
+type PaintOpt={me?:Id;pick?:Id;wars?:War[];en?:EnOpt|null;oc?:OcOpt[];rb?:RbOpt[];nu?:NuOpt[];dz?:DzOpt[];ash?:number;heat?:number;mr?:MarOpt[];kb?:CabL[]};
 const RD=Math.PI/180,sin=Math.sin,cos=Math.cos,ab=Math.abs,cl=(x:number,a:number,b:number)=>x<a?a:x>b?b:x,RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const vec=(l:number,f:number):Vec3=>[cos(f*RD)*cos(l*RD),cos(f*RD)*sin(l*RD),sin(f*RD)];
 // arcele: puncte pe sfera de rază 1; segmentele lungi se împart, ca paralelele să rămână curbe
@@ -56,6 +56,7 @@ let tw=0;const draw=()=>{raf=0;if(!box||!box.isConnected||!W||!c2)return;dirty=0
  const bx=opt.en?drawE(c,{k:V.k,vec,addLine,scr,W,H,ins,sat,set:opt.en.set,blk:opt.en.blk,own:opt.en.own.map(e=>({...e,a:POS[e.me].v,b:POS[e.i].v})),hov:null}):[];
  if(opt.oc?.length||opt.nu?.length||opt.rb?.length||opt.ash!>2){const fr=opt.nu?.some(e=>e.m<=1)&&!RM();bx.push(...drawO(c,{k:V.k,vec,scr,addRings:(c,id)=>{for(const x of CT[id]||[])if(seen(x.k))addRing(c,L,x.r)},addLast:(c,id)=>{const x=CT[id].at(-1);if(seen(x!.k))addRing(c,L,x!.r)},pos:id=>POS[id],W,H,ins,sat,t:RM()?0:t0,oc:opt.oc||[],rb:opt.rb||[],nu:opt.nu||[],ash:opt.ash||0,cx,cy,R}));if(fr&&!tw&&!fly&&!mov)tw=setTimeout(()=>{tw=0;if(!document.hidden)need()},80)}
  if(opt.dz?.length){bx.push(...drawD(c,{k:V.k,vec,addLine,scr,W,H,ins,sat,dz:opt.dz,t:RM()?0:t0}));if(opt.dz.some(e=>e.k==='uragan'||e.k==='taifun')&&!RM()&&!tw&&!fly&&!mov)tw=setTimeout(()=>{tw=0;if(!document.hidden)need()},80)}
+ if(opt.kb?.length)drawK(c,opt.kb,{vec,addLine});
  if(opt.mr?.length)bx.push(...drawM(c,opt.mr,{scr,vec,pos:id=>POS[id],W,H,ins}));
  names(c,sat,bx);
  const dt=performance.now()-t0;if(fast)pace(dt)};
