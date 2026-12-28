@@ -18,7 +18,7 @@
 
 ## Lume și armată
 - `ai.ts` A purtarea celorlalte țări (ai), `criza.ts` CZ (cr), `san.ts` SN sancțiuni, `onu.ts` UN, `talk.ts` TK convorbiri, `org.ts` OG organizații, `pact.ts` PA concesiuni (k13), `eu.ts`+`eup.ts` U Uniunea Europeană.
-- `mil.ts` Y arsenal, `retr.ts` RT scoatere din uz, `front.ts` FR fronturi, obuze (fr), `muni.ts` MU rachete, antiaeriană, drone (mu20), `mare.ts` MR strâmtori, blocade, escortă (mr20), `cabl.ts` KB cabluri submarine (kb22), `fed.ts` FD uniri între state: confederație, federație, unire (fd23), `chim.ts` CW arme chimice și biologice (cb24; `CB` e banca), `atom.ts` AT nuclear (nu).
+- `mil.ts` Y arsenal, `retr.ts` RT scoatere din uz, `front.ts` FR fronturi, obuze (fr), `muni.ts` MU rachete, antiaeriană, drone (mu20), `mare.ts` MR strâmtori, blocade, escortă (mr20), `cabl.ts` KB cabluri submarine (kb22), `fed.ts` FD uniri între state: confederație, federație, unire (fd23), `chim.ts` CW arme chimice și biologice (cb24; `CB` e banca), `marte.ts` MT Marte (mt25), `atom.ts` AT nuclear (nu).
 
 ## Desen
 - `ui.ts`: toată interfața. Căutări utile: `const TABS`, `const GRP` (meniul), `VW.nume=` (un ecran), `nume({id})` (o fereastră, deschisă cu `open({t:'nume'})`), acțiunile se leagă prin `data-a="nume:arg"`. Ajutoare: `kv, seg, optB, hd, pl, nf, pc, M, N, act`.
