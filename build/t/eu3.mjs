@@ -1,0 +1,19 @@
+import {G} from './bot.mjs';const U=G.U,bad=[],ok=(c,t)=>{if(!c)bad.push(t)};const fin=s=>[s.C[s.me].gdp,s.C[s.me].gr,G.bal(s),G.app(s),s.pc,s.fund,s.C[s.me].y??0].every(Number.isFinite);
+const drain=(s,i=0)=>{let g=0;while(!s.over&&G.current(s)&&g++<20)G.choose(s,i)},go=(s,n,i=0)=>{for(let k=0;k<n&&!s.over;k++){drain(s,i);G.step(s)}};
+const mk=(id,o={})=>{const s=G.newGame(id,{seed:4,len:0,...o});drain(s);s.pc=90;return s};
+let s=mk('ROU');const b0=G.bal(s);ok(Math.abs(U.euRev(s))<1e-9,'zi 1 neutră');ok(G.dipWhy(s,'USA','com').includes('Bruxelles'),'com blocat');ok(G.dipWhy(s,'DEU','san').includes('membru'),'san membru');const dut=s.C.ROU.tx.dut;G.setTax(s,'dut',5);ok(s.C.ROU.tx.dut===dut,'vamă fixă');
+// fiecare dosar, aprobat și respins
+for(const k of [...Object.keys(U.EL),'san','prel','com','enl','def','rol'])for(const v of[1,-1]){const s=mk('ROU'),T={san:'PRK',prel:'RUS',com:'BRA',enl:'MNE',def:'ROU',rol:'ROU'}[k],d=U.open(s,k,T,'ROU');for(const i of U.mem(s))d.lb[i]=v*3;d.v=v;const r=U.resolve(s,d);ok(r.startsWith(v>0?'A trecut':'A picat'),k+v+' '+r);ok(fin(s),k+' număr');if(k==='enl'&&v>0)ok(U.inEU(s,'MNE'),'MNE intră');if(k==='com'&&v>0)ok(s.tr[G.key('ROU','BRA')].com,'tratat');if(k==='san'&&v>0)ok(s.san['ROU>PRK'],'san activ');if(k==='prel'&&v<0)ok(!s.eu.sn.RUS,'san RUS cad');if(k==='def'&&v>0)ok(U.flow(s).fz===.25,'înghețat');go(s,14);ok(fin(s),k+' după un an')}
+// propunere, lobby, cerere
+s=mk('ROU');ok(U.propose(s,'buget').startsWith('Propunerea'),'propune');const d=s.eu.d.at(-1);ok(U.lobby(s,d.id,'DEU').includes('Germania'),'lobby');ok(U.lobby(s,d.id,'DEU').includes('deja'),'lobby dublu');U.ask(s,d.id);U.setV(s,d.id,-1);go(s,3);ok(!s.eu.d.includes(d),'votat');
+// decizii: toate variantele
+for(const k of['uedef','uerol','uedeal'])for(let i=0;i<3;i++){const s=mk('ROU');s.eu.edp={t:3,m:99};if(k==='uerol')s.laws.presa=0;if(k==='uedeal'){s.m=5;s.eu.out=5}s.q=[{k}];const e=G.current(s);ok(e&&e.o[i],k+i);const r=G.choose(s,i);console.log(k,i,'→',r);go(s,14);ok(fin(s),k+i+' fin')}
+for(let i=0;i<3;i++){const s=mk('ROU'),w=G.declare(s,'BLR','AUT');ok(s.q.some(q=>q.k==='ue427'),'42.7');ok(s.eu.d.some(d=>d.k==='san'&&d.T==='BLR'),'san agresor');s.q=s.q.filter(q=>q.k==='ue427');ok(G.current(s),'card');console.log('427',G.choose(s,i),'apărători',w.d.length)}
+// ieșire și intrare
+s=mk('ROU');G.leaveB(s,'UE');console.log('ieșire cerută',s.eu.out);let y=0;while(U.inEU(s)&&y++<40){while(G.current(s))G.choose(s,s.q[0].k==='uedeal'?0:0);if(!s.over)G.step(s);else break}console.log('ieșit la luna',s.m,'sold',b0.toFixed(1),'→',G.bal(s).toFixed(1),'com DEU',!!s.tr[G.key('ROU','DEU')]?.com);
+s=mk('MDA');s.flags.lib=10;for(const i of U.mem(s))G.addRel(s,'MDA',i,30);const c=s.C.MDA;c.corr=20;s.flags.corr=-30;for(const k in c.sp)G.setSp(s,k,c.sp[k]*.85);y=0;while(!U.inEU(s)&&!s.over&&y++<60){drain(s);G.step(s)}console.log('MDA intră la',s.m,s.over?.k,'fonduri',U.flow(s).r.toFixed(2),'peste 3 ani');const a0=U.flow(s).r;s.eu.j-=36;console.log(a0.toFixed(2),'→',U.flow(s).r.toFixed(2));
+s=mk('ROU');s.C.ROU.inf=2;G.setTax(s,'vat',33);console.log(U.goEuro(s));y=0;while(!s.eur&&!s.eu.eur&&!s.over&&y++<80){s.C.ROU.inf=2;drain(s);if(!s.over)G.step(s)}console.log('euro la',s.m,s.over?.k,'dobândă',G.yieldOf(s).toFixed(1));
+// membru contra membru, non membru cu UE, salvare veche
+s=mk('ROU');G.declare(s,'ROU','HUN');ok(U.susp(s)&&U.flow(s).r===0,'suspendat');s=mk('GBR');for(const i of U.mem(s))G.addRel(s,'GBR',i,40);let n=0;while(!s.tr[G.key('GBR','FRA')]?.com&&n++<9){s.ag=0;s.cd={};G.diplo(s,'DEU','com')}ok(s.tr[G.key('GBR','FRA')]?.com&&s.tr[G.key('GBR','POL')]?.com,'acord cu toată UE');
+s=mk('SRB');go(s,10);delete s.eu;delete s.ju;s.join={b:'UE',p:40};U.eu(s);ok(s.ju.p===40&&!s.join,'salvare veche');go(s,12);ok(fin(s),'vechi');s=mk('RUS');go(s,30);ok(fin(s),'RUS');JSON.parse(JSON.stringify(s));
+console.log('probleme:',bad.length,bad);

@@ -1,0 +1,20 @@
+// jucător la întâmplare pentru crize, ONU, sancțiuni, convorbiri și organizații; caută texte stricate și cifre imposibile
+import {createRequire} from 'module';const G=createRequire(import.meta.url)('./engine.cjs');const {SN,CZ,UN,TK,OG,IDS,N}=G;const [,,a,b,yr='10',show]=process.argv;
+const T={},bad=new Set,ms={};let n=0,wars=0,act={};const chk=(t,w)=>{if(typeof t==='string')t=t.replace(/"\w+":null/g,'');if(typeof t==='string'&&/undefined|NaN|null|\[object|—|–|Infinity/.test(t))bad.add(w+': '+t.slice(0,140))};const cnt=k=>act[k]=(act[k]||0)+1;
+for(let j=+a;j<IDS.length;j+=+b){const id=IDS[j],s=G.newGame(id,{seed:j+7,len:0});let r=(j*7919+13)>>>0;const R=()=>((r=(r*1664525+1013904223)>>>0)/4294967296),P=L=>L[Math.floor(R()*L.length)];let nn=new Set;
+for(let m=0;m<+yr*12;m++){for(let k=0;k<12&&G.current(s);k++)G.choose(s,0);if(s.over){s.over=null;s.q=[]}
+ const say=(w,f)=>{let t;try{t=f()}catch(e){bad.add(w+' EROARE '+e.stack.split('\n').slice(0,3).join(' '));return}cnt(w);if(typeof t==='string'){chk(t,w);if(show)(ms[w]??=new Set).add(t)}else chk(JSON.stringify(t??''),w)};
+ for(const c of CZ.need(s))if(R()<.8){say('criza text',()=>[CZ.dem(c),CZ.upT(s,c).join(),CZ.mood(s,c,c.a===id?'b':'a'),CZ.facts(s,c,c.a===id?'b':'a').join(),c.h.map(h=>h.t).join()].join('|'));const k=P(c.of?['da','up','mid']:['up','up','mid','tin','ced','sus']);say('criza '+k,()=>CZ.act(s,c.id,k))}
+ for(const q of UN.need(s))if(R()<.8){UN.vote(s,q.id,P([1,0,-1]));if(R()<.5)say('onu lobby',()=>UN.lobby(s,q.id,P(UN.mem(s).filter(i=>i!==id)),P([1,-1])))}
+ if(R()<.2)say('onu cand',()=>UN.cand(s));if(R()<.3)say('onu camp',()=>UN.camp(s));{const L=UN.props(s);if(L.length&&R()<.3){const p=P(L);say('onu file '+p.k,()=>UN.file(s,p.k,p.T))}}
+ const t=P(IDS.filter(i=>i!==id&&!s.C[i].dead&&(R()<.05||G.near(id,i)))) ;if(t){
+ if(R()<.12){const O=SN.opt(s,t);O.r.concat(O.c).forEach(x=>chk(x[1],'san opt'));say('san',()=>SN.impose(s,t,SN.KK.filter(()=>R()<.4),P(O.r)[0],P(O.c)[0]))}
+ if(R()<.06){const L=CZ.demL(s,id,t);L.forEach(x=>chk(x.n+x.d,'dem'));if(L.length)say('criza deschisa',()=>CZ.openBy(s,t,P(L).k))}
+ if(R()<.4){const A=TK.asks(s,t),O=TK.offers(s,t);say('talk pre',()=>JSON.stringify([A,O,TK.can(s,t)]));if(!TK.can(s,t)){const x=P(A),o=P(O),k=P(Object.keys(TK.TONES)),q=y=>typeof y==='string'?y:y.k??y[0];say('talk prev',()=>JSON.stringify(TK.preview(s,t,k,q(x),q(o))));let v;say('talk',()=>(v=TK.talk(s,t,k,q(x),q(o)),JSON.stringify(v)));if(v){cnt('talk='+v.r);if(v.r==='contra')say('talk contra',()=>JSON.stringify(TK.counter(s,t,R()<.6)))}}}}
+ if(R()<.06)say('org found',()=>{const v=OG.found(s,{n:'Liga '+P(['Nord','Sud','Est','Vest','Mare']),k:P(Object.keys(OG.KIND)),vot:P(Object.keys(OG.VOT)),cot:P(OG.COT),dem:R()<.5});return typeof v==='string'?v:JSON.stringify(v)});
+ for(const o of s.og.slice()){if(R()<.5){const C=OG.cand(s,o.id);if(C.length)say('org invite',()=>JSON.stringify(OG.invite(s,o.id,(x=>x.i??x.id??x[0]??x)(P(C)))))}if(R()<.2){const p=P(OG.props(s,o.id));if(p){let L=IDS.filter(i=>i!==id);say('org prop '+p.k,()=>JSON.stringify(OG.propose(s,o.id,p.k,p.k==='exp'?P(o.m.filter(i=>i!==id).map(x=>x.i??x))||undefined:P(L))))}}if(R()<.01)say('org leave',()=>JSON.stringify(OG.leave(s,o.id)))}
+ try{G.step(s)}catch(e){bad.add(id+' step '+e.stack.split('\n').slice(0,3).join(' '));break}
+ for(const x of s.news)if(x.m===s.m-0){chk(x.t,'news');chk(x.b,'news b');const k=x.t.replace(/:.*/,'').slice(0,40);if(/ONU|Consiliul|riz|ancți|ompromis|inie roșie|obiliz|cedează|promis/i.test(x.t))T[k]=(T[k]||0)+1}
+ const c=s.C[id];if(!isFinite(c.gdp+c.inf+c.db+s.fund+c.gr)||c.inf>400)bad.add(id+' cifre '+c.gdp+' '+c.inf)}
+wars+=s.wars.length;n++;act.crmine=(act.crmine||0)+s.crh.filter(x=>x.me).length;for(const x of s.crh)act['end '+x.e]=(act['end '+x.e]||0)+1}
+console.log(n,'partide',JSON.stringify(act));console.log(Object.entries(T).sort((a,b)=>b[1]-a[1]).slice(0,28).map(([k,v])=>k+' '+(v/n).toFixed(1)).join('; '));console.log('PROBLEME',bad.size,[...bad].slice(0,12).join('\n'));if(show)for(const k in ms)console.log('\n#',k,'\n'+[...ms[k]].slice(0,+show).join('\n'))

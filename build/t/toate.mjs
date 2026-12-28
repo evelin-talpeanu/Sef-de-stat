@@ -1,0 +1,4 @@
+// toate cele 196 de țări, câteva luni, cu decizii amestecate: node t/toate.mjs parte părți luni
+import {createRequire} from 'module';const G=createRequire(import.meta.url)('./engine.cjs');const [,,k,n,ml]=process.argv;const nan=(o,p='')=>{if(typeof o==='number'&&!Number.isFinite(o))return p;if(o&&typeof o==='object')for(const k in o){const q=nan(o[k],p+'.'+k);if(q)return q}return''};let ok=0;const L=G.IDS.filter((_,i)=>i%n==k);
+for(const id of L)try{const s=G.newGame(id,{seed:+k+11});let bad='';for(let i=0;i<+ml&&!s.over;i++){let d,g=0;while(!s.over&&(d=G.current(s))&&g++<30){const t=JSON.stringify([d.t,d.b,d.o]);if(/undefined|NaN/.test(t))bad='TEXT '+t.slice(0,200);G.choose(s,(g+i)%d.o.length)}if(!s.over)G.step(s)}bad||=nan(s);bad?console.log('RĂU',id,bad):ok++}catch(e){console.log('RĂU',id,e.stack.slice(0,300))}
+console.log('bune',ok,'din',L.length);process.exitCode=ok===L.length?0:1;

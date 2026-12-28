@@ -1,0 +1,7 @@
+import {G} from './bot.mjs';const U=G.U,bad=[],ok=(c,t)=>c||bad.push(t);
+const st={};for(const id of ['ROU','DEU','CYP','IRL','SRB','FRA','HUN','EST'])for(let x=1;x<4;x++){const s=G.newGame(id,{seed:x,len:0});U.sg(s);let cy=null;while(!s.over&&s.m<96){let d,g=0;while(!s.over&&(d=G.current(s))&&g++<20){if(d.q.k==='eurorez'&&x===1&&s.m<40)console.log(id,s.m,d.q.r.t,'nat',d.q.r.L.map(q=>q.n+' '+q.v+'% '+q.s).join(', '),JSON.stringify(d.q.r.g));if(['eulista','eurorez','comisar','sgvecin'].includes(d.q.k))st[d.q.k]=(st[d.q.k]||0)+1;const a=G.advice(s,d);G.choose(s,a?a.i:0)}if(s.over)break;G.step(s);if(cy==null&&U.inSg(s,'CYP'))cy=s.m;const T=G.sum(Object.values(U.ep(s).g));ok(Number.isFinite(G.app(s))&&T>500&&Number.isFinite(T),id+' '+s.m+' '+T)}
+ for(const h of s.eu.h){const k=h.k+(h.p!=null?h.ok?' da':h.p<=h.pt/2?' PE nu':' nu':h.ok?' da':' nu');st[k]=(st[k]||0)+1}if(x===1)console.log(id,'Cipru în Schengen luna',cy,'eu',U.inSg(s),'PE',U.epTot(s),s.over?.k)}
+console.log(JSON.stringify(st));
+{const s=G.newGame('ROU',{seed:1});for(const k of [...Object.keys(U.EL),'com','enl','sge']){const d={k,id:3,T:'BRA',lb:{},tr:{}};if(U.epNeed(d)){const r=U.epT(s,d);console.log(k,r.y,'din',r.t,r.L.map(q=>q.g+Math.round(q.y/q.s*100)).join(' '))}}
+s.pc=50;console.log(U.goCtl(s),U.ctlWhy(s),U.sgPot(s));const o={...s};delete s.ep;delete s.eu.sg;ok(U.inSg(s),'salvare veche');}
+console.log('probleme',bad);

@@ -1,0 +1,3 @@
+node_modules/
+build/t/*.cjs
+build/t/o/

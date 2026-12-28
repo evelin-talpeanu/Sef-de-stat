@@ -1,0 +1,3 @@
+import {G,play} from './bot.mjs';const [,,a,b]=process.argv;const over={},seen={};let n=0;const t=Date.now();
+for(let i=+a;i<G.IDS.length;i+=+b)for(const[m,h]of[['hazard',2],['pas',1],['dec',1]]){const id=G.IDS[i];try{const {s,seen:z}=play(id,m,i+1,h===2?180:96,h);const k=m+' '+s.over.k;over[k]=(over[k]||0)+1;for(const q in z)seen[q]=(seen[q]||0)+z[q];n++;const c=s.C[id];if(c.inf>60||Math.abs(c.gr)>11||c.db/c.gdp>4||c.db<-c.gdp)console.log('extrem',id,m,s.m,'gr',c.gr.toFixed(1),'inf',c.inf.toFixed(0),'dat',(c.db/c.gdp*100).toFixed(0),'st',c.st.toFixed(0))}catch(e){console.log('EROARE',id,m,e.stack.split('\n').slice(0,3).join(' '))}}
+console.log(n,Date.now()-t+'ms',JSON.stringify(over));console.log('neatinse:',Object.keys(G.EV).filter(k=>!seen[k]).join(','))
