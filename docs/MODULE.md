@@ -8,7 +8,7 @@
 - `cauz.ts` CA (cz19): raportul lunar. `editor.ts`: editorul din joc.
 
 ## Politică
-- `par.ts` P partide, `gov.ts` B președinte, miniștri, coaliție, `op.ts` O opoziția (op), `parl.ts` PM drumul legilor (p10), `ist.ts` IN instituții (i10), `isp.ts`+`isda/isdb.ts` parametrii statului, `umbra.ts` UB culise (u13), `spion.ts` IT servicii (i13).
+- `par.ts` P partide, `gov.ts` B președinte, miniștri, coaliție, `op.ts` O opoziția (op), `parl.ts` PM drumul legilor (p10), `apl.ts` AP Apără legea, promisiuni pe 12 luni (ap27), `ist.ts` IN instituții (i10), `isp.ts`+`isda/isdb.ts` parametrii statului, `umbra.ts` UB culise (u13), `spion.ts` IT servicii (i13).
 
 ## Bani
 - `tax.ts` T cote reale, `trez.ts` TZ trezoreria (tz), `bnc.ts` CB banca centrală (c16), `burs.ts` BU bursa (b17), `sec.ts` SC sectoare și import (sx), `lant.ts` LN lanțuri (l12), `firme.ts` FI (f11), `compst.ts` SF companii de stat (h11), `ext.ts` EX investiții afară (e12), `res.ts` Z zăcăminte (rz), `cons.ts` X șantiere (con), `tran.ts` TN transport (t11).

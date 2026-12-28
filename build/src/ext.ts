@@ -481,6 +481,8 @@ export const setRp=(s:GameState,id:number,x:number)=>{
   return`${it.fn}: ${pc(val*100,0)} din profit se întoarce, ${pc((1-val)*100,0)} se reinvestește.`;
 };
 
+// sancțiuni pe bănci sau pe investiții între tine și țara gazdă: participația nu se poate vinde
+export const frozen=(s:GameState,c:Id)=>{const k=(x:string)=>s.san[x]?(s.sk?.[x]?.k||['ban']).includes('ban'):false;return k(c+'>'+s.me)?`${N(c)} te sancționează`:k(s.me+'>'+c)?`tu sancționezi ${N(c)}`:''};
 export const selW=(s:GameState,id:number)=>{
   if(s.op)return OPP;
   const it=ro(s).L.find(q=>q.id===id&&q.dir==='o');
@@ -489,6 +491,7 @@ export const selW=(s:GameState,id:number)=>{
   if(it.st==='pend')return'Propunerea așteaptă încă răspunsul țării gazdă.';
   if(it.st==='arb')return'Dosarul e în arbitraj internațional.';
   if(it.st==='frz')return'Activele sunt blocate acum.';
+  if(frozen(s,it.c))return`Înghețată de sancțiuni: ${frozen(s,it.c)}. Nu se poate vinde până nu se ridică.`;
   if(num(s.pc)<2)return'Ai nevoie de 2 capital politic.';
   return'';
 };

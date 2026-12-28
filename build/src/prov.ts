@@ -766,6 +766,51 @@ export const indL = (s: GameState) => {
   }));
 };
 
+// cedarea către un vecin: oamenii, firmele de acolo și o parte din datorie pleacă odată cu provincia
+export const GIVE_PC = 8;
+export const giveTo = (s: GameState, k: string): Id[] => {
+  if (owner(s, k) !== s.me) return [];
+  const o = origin(k);
+  return [...new Set([...D[s.me].b, ...(o && o !== s.me ? [o] : [])])].filter(i => i !== s.me && alive(s, i) && !G.atWar(s, s.me, i));
+};
+export const giveEst = (s: GameState, k: string, to: Id) => {
+  const pv = rawProvList(s, s.me).find(x => x.k === k), gd = Math.max(.02, s.C[s.me].gdp);
+  const sh = pv ? clamp(pv.gdp / gd, 0, .9) : 0, home = origin(k) === s.me, back = origin(k) === to;
+  return {sh, rel: Math.round(back ? 25 : clamp(8 + sh * 120, 8, 30)), debt: G.me(s).db * sh, firms: G.FI.of(s, k, sh).length, home};
+};
+export const giveWhy = (s: GameState, k: string, to: Id): string => {
+  if (s.op) return 'Asta decide guvernul.';
+  if (!metaOf(k)) return 'Provincia nu există.';
+  if (owner(s, k) !== s.me) return 'Provincia nu îți aparține.';
+  if (k === initCache().capK[s.me]) return 'Nu poți ceda provincia capitalei.';
+  if (rawProvList(s, s.me).length <= 1) return 'Nu poți ceda ultima provincie a țării.';
+  if (!giveTo(s, k).includes(to)) return `${N(to)} nu se învecinează cu tine sau ești în război cu ea.`;
+  if ((s.pc || 0) < GIVE_PC) return `Ai nevoie de ${GIVE_PC} capital politic.`;
+  return '';
+};
+export const give = (s: GameState, k: string, to: Id): string => {
+  const w = giveWhy(s, k, to);
+  if (w) return w;
+  const e = giveEst(s, k, to), nm = name(k), c = G.me(s), b = s.b17;
+  const fm = G.FI.of(s, k, e.sh);
+  let cash = 0;
+  for (const f of fm) if (b?.pf[f.id]) { cash += G.BU.stE(s, f.id, b.pf[f.id].q); delete b.pf[f.id]; if (b.ps) delete b.ps[f.id]; }
+  const r = move(s, k, to, 1);
+  if (!r) return 'Provincia nu a putut fi cedată.';
+  s.pc = clamp((s.pc || 0) - GIVE_PC);
+  const gone = G.FI.leave(s, fm.map(f => f.id));
+  if (cash > 0) G.earn(s, cash, 'adm', 'Acțiuni în firme cedate: ' + nm);
+  c.db = Math.max(0, c.db - e.debt);
+  const wo = why('Provincie cedată: ' + nm);
+  try {
+    addRel(s, s.me, to, e.rel);
+    for (const j of D[s.me].b) if (j !== to && alive(s, j) && rel(s, j, to) < 30) addRel(s, s.me, j, -3);
+  } finally { why(wo); }
+  G.mood(s, e.home ? {nat: -9, cla: -2, all: -1} : {nat: -6, tin: .5});
+  G.news(s, `${N(s.me)} ${V(s.me, 'cedează', 'cedează')} ${nm}`, `Către ${N(to)}: ${nf(r.pop, 2)} mil. locuitori, ${M(r.gdp)} din economie, ${gone.length ? gone.length + ' firme' : 'nicio firmă mare'} și ${M(e.debt)} din datorie. Relația urcă cu ${e.rel} de puncte.`, {me: 1, c: to, big: 1});
+  return `${nm} trece la ${N(to)}. Relația +${e.rel}, datoria −${M(e.debt)}${gone.length ? `, ${gone.length} firme pleacă` : ''}${cash > 0 ? `, acțiunile statului de acolo s-au vândut cu ${M(cash)}` : ''}.`;
+};
+
 export const freeWhy = (s: GameState, k: string): string => {
   if (s.op) return 'Asta decide guvernul.';
   if (!metaOf(k)) return 'Provincia nu există.';

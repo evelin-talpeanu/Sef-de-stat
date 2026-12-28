@@ -49,7 +49,10 @@ export const RZ:Record<string,ResKind>={
 export const nm=(s:GameState,r:ResRef)=>RZ[r.k].n(s,r);
 const sc=(s:GameState,i:Id,r:UnRes)=>{let x=RZ[r.k].f(s,i,r)+(r.lb?.[i]||0);const[a,b]=RZ[r.k].vs(s,r),t=tk(s,i);if(t.vot!>s.m){if(r.by===s.me||b===s.me)x+=.55;if(a===s.me)x-=.8}if(r.by===i)x+=.6;return x};
 export const stance=(s:GameState,i:Id,r:UnRes)=>{const x=sc(s,i,r);return x>.12?1:x<(isP(i)?-.5:-.25)?-1:0};
-export const tally=(s:GameState,r:UnRes,z?:number)=>{const L=mem(s).map(i=>i===s.me&&!s.op?{i,v:r.v??0,me:1}:{i,v:z?((x:number)=>x>.12?1:x<(isP(i)?-.5:-.25)?-1:0)(sc(s,i,r)+nz(s)*.16):stance(s,i,r)}),y=L.filter(q=>q.v>0).length,vt=L.filter(q=>q.v<0&&isP(q.i)).map(q=>q.i);return{L,y,vt,ok:y>=9&&!vt.length}};
+// dacă nu votezi, țara ta se opune singură unei rezoluții îndreptate împotriva ei
+export const autoNo=(s:GameState,r:UnRes)=>r.v==null&&RZ[r.k].vs(s,r)[0]===s.me;
+export const myV=(s:GameState,r:UnRes)=>r.v??(autoNo(s,r)?-1:0);
+export const tally=(s:GameState,r:UnRes,z?:number)=>{const L=mem(s).map(i=>i===s.me&&!s.op?{i,v:myV(s,r),me:1}:{i,v:z?((x:number)=>x>.12?1:x<(isP(i)?-.5:-.25)?-1:0)(sc(s,i,r)+nz(s)*.16):stance(s,i,r)}),y=L.filter(q=>q.v>0).length,vt=L.filter(q=>q.v<0&&isP(q.i)).map(q=>q.i);return{L,y,vt,ok:y>=9&&!vt.length}};
 export const live=(s:GameState,r:UnRes)=>RZ[r.k].ok(s,r.T);
 const open=(s:GameState,k:string,T:Id|number,by:Id)=>{const u=ensure(s),r:UnRes={id:u.n++,k,T,by,m:s.m+1,lb:{},v:null};u.r.push(r);u.cd[k+T]=s.m+(k==='mis'?30:9);return r};
 // ce poți aduce tu în Consiliu: membrii orice, ceilalți doar cazurile în care sunt parte
@@ -59,7 +62,7 @@ export const file=(s:GameState,k:string,T:Id|number)=>{if(s.op)return'Asta decid
 export const vote=(s:GameState,id:number|string,v:number|string)=>{const r=s.un!.r.find(r=>r.id==id);if(r&&isM(s))r.v=+v};
 export const lobW=(s:GameState,r:UnRes,i:Id)=>{if(s.op)return'Asta decide guvernul.';if(r.lt?.[i])return'Ai vorbit deja cu ei.';if(G.free(s)<1)return'Agenda e plină luna asta.';return''};
 export const lobby=(s:GameState,id:number|string,i:Id,z:number)=>{const r=s.un!.r.find(r=>r.id==id);if(!r)return'Votul a trecut.';const w=lobW(s,r,i);if(w)return w;s.ag++;(r.lt??={})[i]=1;const p=clamp(.38+rel(s,s.me,i)*.007+(G.min(s,'ext').sk-50)*.006,.05,.9);if(rnd(s)<p){r.lb[i]=(r.lb[i]||0)+.45*z;return`${N(i)}: au promis că mai analizează. Poziția lor s-a mișcat.`}return`${N(i)}: poziția rămâne aceeași.`};
-const resolve=(s:GameState,r:UnRes)=>{const u=s.un!,n=nm(s,r),[a,b]=RZ[r.k].vs(s,r),me=isM(s)&&!s.op,t=tally(s,r,1);u.r=u.r.filter(x=>x!==r);let e='';if(t.ok)e=RZ[r.k].y(s,r);
+const resolve=(s:GameState,r:UnRes)=>{const u=s.un!,n=nm(s,r),[a,b]=RZ[r.k].vs(s,r),me=isM(s)&&!s.op;if(me&&autoNo(s,r)){r.v=-1;G.news(s,'Ambasadorul tău votează împotrivă','Nu ai dat o instrucțiune, iar rezoluția era îndreptată împotriva țării tale.',{me:1})}const t=tally(s,r,1);u.r=u.r.filter(x=>x!==r);let e='';if(t.ok)e=RZ[r.k].y(s,r);
  if(me&&r.v!=null){const w=why('Votul tău la ONU');if(r.v){if(a&&a!==s.me&&!s.C[a].dead)addRel(s,s.me,a,-5*r.v);if(b&&b!==s.me&&!s.C[b].dead)addRel(s,s.me,b,5*r.v)}if(r.v<0&&isP(s.me)&&t.y>=9)for(const q of t.L)if(q.v>0&&q.i!==s.me)addRel(s,s.me,q.i,-2);
   for(const[x,z]of[[a,-1],[b,1],[r.by,1]]as[Id|null|undefined,number][]){const T=x&&x!==s.me&&s.tk?.[x];if((T as TalkRec|undefined)?.dat!>s.m&&r.v===-z){why('Ai promis un vot la ONU și ai votat altfel');addRel(s,s.me,x!,-13);(T as TalkRec).dat=0;G.news(s,`Promisiune încălcată la ONU: ${N(x!)}`,'Le promiseseși sprijin la vot.',{me:1,c:x!});break}}why(w)}
  u.h.unshift({m:s.m,t:n,ok:t.ok?1:0,y:t.y,vt:t.vt,v:me?r.v??0:null,L:t.L.map(q=>q.i+(q.v>0?'+':q.v<0?'-':'0'))});if(u.h.length>12)u.h.length=12;

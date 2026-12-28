@@ -306,3 +306,33 @@ Livrat în `src/chim.ts`, subfila Armată, Chimice și biologice. Totul e abstra
 ## Marte (28 decembrie 2026)
 
 Livrat în `src/marte.ts`, ecranul Lucrări, Marte. Cinci pași, fiecare îl cere pe cel dinainte: sondă pe orbită, robot, roci aduse acasă, echipaj (≈ 80 mld. $), așezare permanentă (≈ 50 mld. $ și aprovizionare anuală în trei trepte). Plecări doar în ferestrele de ≈ 26 de luni (prima în ianuarie 2029), drum de șapte luni; o misiune se poate comanda cât timp cea dinainte e în lucru, iar dacă aceea eșuează, cele de după se opresc. Plata e lunară, prin `exp`. Cerințe: zboruri cu oameni în programul spațial; pentru echipaj și așezare, programul lunar. Partenerul lunar (SUA sau China) scade costul la 40%. Primul echipaj și prima așezare aduc încredere, stabilitate și relații; un echipaj pierdut le scade. Decizii: avarie înainte de aterizare, furtună care pune așezarea în pericol. SUA și China au ținte simulate (echipaj între 2035 și 2042), doar la sosiri din ferestre; în 8 rulări de 20 de ani, SUA a fost prima de 6 ori. Ce s-a făcut până în 2026 e din date publice. Test: `node t/marte.mjs`.
+
+## Apără legea, cercetare cu parteneri, bursa (28 decembrie 2026)
+
+Apără legea, în `src/apl.ts`, în fereastra unei legi în vigoare. În primele 6 luni după vot, guvernul promite un rezultat pe 12 luni: șomajul, creșterea, inflația sau corupția, doar dacă legea le împinge în sensul bun, sau stabilitatea, oricând. Ținta e jumătate din efectul legii, cu un minim. Costă 4 capital politic; supărarea grupurilor lovite scade pe loc la jumătate. La termen: ținută, grupurile mai câștigă 1; încălcată, supărarea revine de 1,6 ori și pierzi 3 capital politic. Contractele flexibile în România, cu promisiunea pe șomaj: 3 ținute din 6 partide. Celelalte țări nu fac încă promisiuni. Test: `node t/apl.mjs`.
+
+Cercetarea cu parteneri (`stiin.ts`): partenerul nu mai înjumătățește costul. Grăbește cercetarea cu 25% la relația 26 și până la 50% de la 85 în sus, socotit lună de lună. Se alege la pornire sau oricând după, se schimbă sau se renunță la el fără acord (2 capital politic, era 5). La final, o știre spune că și partenerul are tehnologia în aceeași lună. Test: `node t/stp.mjs`.
+
+Bursa (`burs.ts`): o bursă nouă cere cel puțin două firme locale destul de mari (companii de stat întregi sau firme private cu capital de acasă, peste 0,01% din PIB); la pornire toate cele 55 de țări fără bursă îndeplinesc condiția. În pauza de trei luni dintre listări, o companie primește prioritate și intră singură la bursă la final, dacă ai 5 capital politic. Vânzarea unui pachet se face luna următoare, la prețul de atunci, și se poate anula până atunci. Cumpărarea arată costul cu comision și partea de după. Participațiile din străinătate (`ext.ts`) nu se pot vinde cât există sancțiuni pe bănci între tine și țara gazdă (`EX.frozen`). Test: `node t/bur.mjs`.
+
+## Diplomație și sancțiuni (28 decembrie 2026)
+
+Cedarea de provincii (`prov.ts`, `PV.give`): orice provincie a ta, în afară de capitală și de ultima, se poate ceda unui vecin sau țării de unde a venit (8 capital politic, fără întoarcere). Pleacă oamenii, economia, firmele de acolo și partea din datorie egală cu partea provinciei din PIB. Firmele nu au adresă: o firmă ține de o provincie după un hash, cu șansa egală cu partea ei din PIB (`FI.of`); pachetele statului în ele se vând pe loc. Relația cu cel care primește urcă cu 8 până la 30 de puncte, după mărime (25 la retrocedare); vecinii care nu se înțeleg cu el scad cu 3. Naționaliștii se supără, iar la o provincie de la început se supără toată țara. Bazele și trupele nu au încă provincie, deci nu pleacă cu ea. Dobrogea dată Bulgariei: −0,95 mil. oameni, −15 mld. $ datorie, relația +14.
+
+ONU (`onu.ts`): dacă nu votezi o rezoluție îndreptată împotriva ta, ambasadorul votează singur împotrivă (`UN.autoNo`), iar ecranul spune asta dinainte.
+
+Ofertele celorlalte țări către tine aveau deja o pauză de 20 de luni pe țară, deci nu se repetă mai des de un an; n-am schimbat nimic aici.
+
+Sancțiuni (`san.ts`): contrabanda (`SN.leak`) ține de vecinii țintei care nu o sancționează și de mare: cu granițele deschise, efectul scade la jumătate în trei ani, ca înainte; cu toți vecinii alături, după trei ani rămâne ≈ 88%. Sancțiunile ONU strâng și ele granițele. Embargoul pe arme (`SN.armE`) merge în ambele sensuri: nu cumperi de la cei pe care i-ai pus sub embargo, nu le vinzi echipament celor care te-au pus sub embargo, iar contractele dintre celelalte țări îl respectă. Participațiile din străinătate rămân înghețate cât există sancțiuni pe bănci. Sancțiunile se ridică singure când ținta devine condusă din țara care o sancționează sau dintr-un prieten al ei, ori când cel care sancționează devine condus de o țară care nu sancționează.
+
+Cererea de ridicare a sancțiunilor (`ai.ts`, `rid`) ține de interesul lor: o cer mai des cu cât îi doare mai mult, aproape deloc când relația e sub −55; dacă îi doare și au bani, pun pe masă o sumă, iar dacă vând energie și tu cumperi, oferă energie mai ieftină un an. Test: `node t/dip.mjs`.
+
+## Război și tehnică lipsă (28 decembrie 2026)
+
+Contracte blocate (`mil.ts`, `Y.stuck`): fiecare comandă de armament ține minte furnizorul. Dacă intră în război cu tine, îți pune sancțiuni sau există embargo pe arme într-un sens, statul major mută restul la alt producător (întârziere 20%, preț +10%); dacă nu există, contractul stă (fără plăți) și se anulează după 12 luni, cu banii plătiți pierduți. Producția proprie nu se blochează.
+
+Reparații în războaie lungi (`engine.ts`): după 6 luni de război, fiecare parte recuperează lunar 0,8% din ce lipsește din forță (`mw`). În Rusia și Ucraina, după 24 de luni: ≈ 0,87 și 0,91.
+
+Tehnică lipsă (`Y.gaps`, `Y.refill`): sub 93% tehnică funcțională, ecranele Arsenal și Războaie arată modelele lipsă și un buton care comandă tranșele necesare, cât permit cele șase comenzi și avansul. Ce e deja comandat ca înlocuire nu se cere a doua oară (`ar.rep`, se șterge la refacerea completă).
+
+Jocul nu are divizii, escadrile sau baze militare, deci punctele despre unități, baze, capete de pod și infanterie din lista de referință nu au fost făcute. Test: `node t/razb.mjs`.

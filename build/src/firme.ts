@@ -521,6 +521,9 @@ export const eff=(s:GameState)=>{
 export const aiEff=()=>({g:0,st:0});
 
 // ---------- contracte externe și lobby ----------
+// firmele nu au adresă: o firmă ține de o provincie după un hash, cu șansa egală cu partea provinciei din PIB
+export const of=(s:GameState,k:string,sh:number)=>ro(s).L.filter(x=>hash(k+':'+x.id)<sh);
+export const leave=(s:GameState,ids:number[])=>{const f=ro(s),L=f.L.filter(x=>ids.includes(x.id));f.L=f.L.filter(x=>!ids.includes(x.id));if(L.length)f.eh.push([s.m,-L.length]);return L.map(x=>x.n)};
 export const list=(s:GameState)=>ro(s).L.map(x=>({id:x.id,n:x.n,k:x.k,v:x.v,sz:x.sz,fo:x.fo||null}));
 
 export const pressure=(s:GameState)=>{
