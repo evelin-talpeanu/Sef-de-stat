@@ -16,4 +16,4 @@ Ecranul de telefon a fost verificat doar emulat, la 375px, nu pe un telefon real
 ## Pornire
 1. Deschide folderul ăsta ca proiect. `CLAUDE.md` se citește singur.
 2. În `build/`: `npm ci`, apoi `sh t/test.sh rapid`.
-3. Fă un depozit git: ține loc de copiile de siguranță făcute până acum cu mâna.
+3. Proiectul e în git (ramura `main`). Fă un commit după fiecare schimbare testată.
