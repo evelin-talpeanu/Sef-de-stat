@@ -64,6 +64,8 @@ export interface Group{w:number;a:number;b:number;x:number;e?:number}
 export interface LawOpt{n:string;m:number;x?:Nums}
 /** u ce se reglează, o treptele, d treapta de bază (cea din descriere, m=1) */
 export interface LawLv{u:string;o:LawOpt[];d:number}
+/** Diaspora (dias.ts): d stoc pe țară (mil.), k mii $ pe an de om, a încrederea, t legătura, p pârghiile r întoarcere, v vot, x taxă */
+export interface DiaState{d:Nums;d0:Nums;k:Nums;e0:Nums;a:number;t:number;p:{r:number;v:number;x:number};cd:Nums;h:number[][];r12:number;a0?:number;v0?:number}
 export interface Law{id:string;k:string;n:string;d:string;c:number;v:number[];e:Nums;g?:Nums;w?:Nums;no?:string[];pw?:number;gov?:Gov[];why?:string;lv?:LawLv;i?:(d:World,dev:number,id:Id)=>any;ok?:(...a:any[])=>any;[k:string]:any}
 export interface BookLine{m:Month;k:string;x:number;t:string}
 export interface Snap{m:Month;g:number;r:number;i:number;u:number;d:number;b:number;a:number;st:number;p:number}
@@ -146,7 +148,7 @@ export interface GameState{
  _tw?:TradeMemo;
  over?:{k:string;t:string;b:string;[k:string]:any}|null;
  // stările modulelor, câte una pentru fiecare fișier
- pr:President|null;ch:Record<string,Chamber>|null;co:Coalition|null;lo?:Locals;cand:Record<string,PoolSlot>;al?:Record<string,Alliance>;eu?:EuState;ep?:EpState;rz?:ResState;rx?:Record<Id,Record<string,[number|null,number|null]>>;ai:AiState;cr:Crisis[];crh:CrisisEnd[];crn:number;cg:number;un?:UnState;tk?:Record<Id,TalkRec>;og?:Org[];sx?:SecState;tz?:TreasState;dm?:DemState;bo?:BoliState;cl?:ClimaState;gv?:SocState;fr?:FrontState;nu?:AtomState;ar?:ArmState;rt?:number;st7?:StiinState;sp7?:SpatiuState;f8?:FamState;o8?:OamState;p9?:ProvState;i10?:IstState;p10?:ParlState;t11?:TranState;con?:ConState;h11?:CompState;f11?:FirmeState;e12?:ExtState;l12?:LantState;k13?:PactState;u13?:UmbraState;i13?:SpionState;r15?:RebState;c16?:BankState;b17?:BursState;cz19?:CauzState;mu20?:MuniState;mr20?:MareState;bx?:BudMark|null;
+ pr:President|null;ch:Record<string,Chamber>|null;co:Coalition|null;lo?:Locals;cand:Record<string,PoolSlot>;al?:Record<string,Alliance>;eu?:EuState;ep?:EpState;rz?:ResState;rx?:Record<Id,Record<string,[number|null,number|null]>>;ai:AiState;cr:Crisis[];crh:CrisisEnd[];crn:number;cg:number;un?:UnState;tk?:Record<Id,TalkRec>;og?:Org[];sx?:SecState;tz?:TreasState;dm?:DemState;bo?:BoliState;cl?:ClimaState;gv?:SocState;fr?:FrontState;nu?:AtomState;ar?:ArmState;rt?:number;st7?:StiinState;sp7?:SpatiuState;f8?:FamState;o8?:OamState;p9?:ProvState;i10?:IstState;p10?:ParlState;t11?:TranState;con?:ConState;h11?:CompState;f11?:FirmeState;e12?:ExtState;l12?:LantState;k13?:PactState;u13?:UmbraState;i13?:SpionState;r15?:RebState;c16?:BankState;b17?:BursState;cz19?:CauzState;mu20?:MuniState;mr20?:MareState;di21?:DiaState;bx?:BudMark|null;
  prd?:number;prk?:number;pw0:number;ngo?:number;
  opx?:{m:Month;v:number;v0:number;org:number;mv?:number;nw?:number;how?:string};fin?:number;tid?:number;ed?:number;_shm?:Month|null;_sh?:Nums;_sh0?:Id;
 }

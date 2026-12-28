@@ -284,3 +284,9 @@ Regula: codul se mută 1:1, fără nicio regulă de joc schimbată. După fiecar
 ## Legi cu valori (28 decembrie 2026)
 
 Livrat. Nouă legi au trepte: salariul minim (+5% până la +40%), vârsta de pensionare (+1 până la +5 ani), serviciul militar (6 până la 24 de luni), taxa pe carbon (25 până la 150 € pe tonă), subvențiile agricole, locuințele publice, tranziția verde, industria de apărare, vizele de muncă. Treapta se alege la vot; costul, voturile și reacțiile cresc cu ea, iar unele efecte cresc mai repede decât treapta (șomajul la +40%). O lege în vigoare își schimbă treapta printr-un vot nou, iar efectele trec treptat în 12 luni. Treapta de bază are m=1, deci partidele vechi și legile de la pornire dau aceleași efecte. Test: `node t/lv.mjs`.
+
+## Diaspora și banii trimiși acasă (28 decembrie 2026)
+
+Livrat în `src/dias.ts`. Fiecare țară are un stoc de plecați și banii pe care îi trimit acasă: ≈ 58 de țări pornesc din valori rotunjite după ONU și Banca Mondială, celelalte dintr-o estimare după migrație și venituri. Stocul crește cu emigrarea netă din `dem.ts` și scade cu întoarcerile și cu trecerea anilor. Banii cresc cu salariile din țările gazdă (3,5% pe an) și scad când `s.wg` arată o lume în criză. Efectele asupra economiei contează față de pornire: mai mulți bani înseamnă consum, taxe și puțină inflație; plecări peste nivelul de la început scad creșterea (meserii pierdute). Pârghii: programul de întoarcere (aduce oameni, scade banii), votul din străinătate (cântărește încrederea diasporei în sondaj, prin `poll`), taxa pe transferuri. Test: `node t/dias.mjs ROU,MDA`.
+
+Nelegate încă: rezervele băncii centrale nu primesc valuta din banii trimiși, iar țările gazdă nu plătesc nimic.

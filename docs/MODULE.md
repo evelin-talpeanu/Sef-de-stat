@@ -14,7 +14,7 @@
 - `tax.ts` T cote reale, `trez.ts` TZ trezoreria (tz), `bnc.ts` CB banca centrală (c16), `burs.ts` BU bursa (b17), `sec.ts` SC sectoare și import (sx), `lant.ts` LN lanțuri (l12), `firme.ts` FI (f11), `compst.ts` SF companii de stat (h11), `ext.ts` EX investiții afară (e12), `res.ts` Z zăcăminte (rz), `cons.ts` X șantiere (con), `tran.ts` TN transport (t11).
 
 ## Oameni
-- `dem.ts` PO vârste (dm), `fam.ts` FA (f8), `oam.ts` OM refugiați, hrană (o8), `boli.ts` BO (bo), `soc.ts` GV sindicate, regiuni (gv), `clima.ts` CL (cl), `prov.ts` PV provincii (p9), `reb.ts` RB rebeli (r15), `stiin.ts` ST (st7), `spatiu.ts` SPA (sp7).
+- `dem.ts` PO vârste (dm), `fam.ts` FA (f8), `oam.ts` OM refugiați, hrană (o8), `dias.ts` DI diaspora, banii trimiși acasă, votul din afară (di21), `boli.ts` BO (bo), `soc.ts` GV sindicate, regiuni (gv), `clima.ts` CL (cl), `prov.ts` PV provincii (p9), `reb.ts` RB rebeli (r15), `stiin.ts` ST (st7), `spatiu.ts` SPA (sp7).
 
 ## Lume și armată
 - `ai.ts` A purtarea celorlalte țări (ai), `criza.ts` CZ (cr), `san.ts` SN sancțiuni, `onu.ts` UN, `talk.ts` TK convorbiri, `org.ts` OG organizații, `pact.ts` PA concesiuni (k13), `eu.ts`+`eup.ts` U Uniunea Europeană.

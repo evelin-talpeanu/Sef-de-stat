@@ -33,7 +33,7 @@ export const tfr=(s:GameState,id:Id=s.me)=>{const t0=V0[id][5],y=s.m/12,lim=t0>2
 export const life=(s:GameState,id:Id=s.me)=>{const e=V0[id][6]+s.m/12*(V0[id][6]<72?.18:.1);return id===s.me?clamp(e+(G.me(s).ix.san-G.me(s).ix0.san)*.06+bon(s,'life'),45,92):clamp(e,45,91)};
 // migrația, la mia de locuitori pe an
 export const mig=(s:GameState,id:Id=s.me)=>{const m0=V0[id][7],c=s.C[id],ex=s.dm?.x?.[id]||0,war=(s.wars||[]).some(w=>w.d.includes(id)&&!w.tru&&!w.lim);let m=m0*Math.exp(-s.m/12*.03)-(war?4:0)+ex+clamp((c.st-45)*.02,-1.5,0)*(devOf(id)<60?1:.5);
- if(id===s.me){const z=G.me(s),q=IMG[s.dm?.im??2].x,pull=clamp((devOf(id)-40)*.05,0,3)+Math.max(0,m0)*.45;m+=clamp((z.gr-z.pot)*.22-(z.un-D[id].un)*.35+(z.lib-z.lib0)*.03,-4,4)+q*pull*1.6}return clamp(m,-45,45)};
+ if(id===s.me){const z=G.me(s),q=IMG[s.dm?.im??2].x,pull=clamp((devOf(id)-40)*.05,0,3)+Math.max(0,m0)*.45;m+=clamp((z.gr-z.pot)*.22-(z.un-D[id].un)*.35+(z.lib-z.lib0)*.03,-4,4)+q*pull*1.6+(G.DI?.ret(s)||0)}return clamp(m,-45,45)};
 // oameni care fug: tot ce adaugi se stinge în vreo doi ani
 export const flee=(s:GameState,id:Id,x:number)=>{const d=ensure(s);d.x[id]=Math.round(clamp((d.x[id]||0)+x,-40,40)*100)/100};
 // cine moare sau pleacă, pe grupe de vârstă. x = milioane de oameni
