@@ -269,13 +269,15 @@ button.lk2{width:100%;background:none;border-radius:0;font-weight:400;text-align
 .sts{flex:1 1 auto;display:flex;gap:6px;justify-content:center;min-width:0;overflow:hidden}
 .st{
   position:relative;flex:1 1 92px;max-width:128px;min-width:80px;height:54px;
-  padding:5px 9px 4px;border-radius:9px;
+  padding:5px 8px 4px;border-radius:9px;
   background:rgba(18,32,50,.72);border:1px solid var(--bdr);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
 }
 @media(hover:hover){.st:hover{background:rgba(28,48,74,.86);border-color:var(--bdr-hi)}}
-.st .stl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8ea8c2;line-height:1.1;white-space:nowrap}
+.st .sth{display:flex;align-items:baseline;justify-content:space-between;gap:3px;min-width:0;z-index:1}
+.st .sth small{flex:none;font-size:10px;line-height:1.1}
+.st .stl{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:700;letter-spacing:.035em;text-transform:uppercase;color:#8ea8c2;line-height:1.1;white-space:nowrap}
 .st .stv{display:flex;align-items:baseline;gap:4px;z-index:1;white-space:nowrap}
 .st b{font-size:15.5px;font-weight:700;line-height:1.15;color:var(--ink)}
 .st small{font-size:11.5px;font-weight:600;margin-left:0}
@@ -440,11 +442,12 @@ nav .mn{margin:0}
   .who .avt{display:none}
   .bar .cal{display:none}
   .sts{justify-content:flex-start;overflow-x:auto;padding-bottom:2px}
-  .st{flex:0 0 106px;height:48px}
+  .st{flex:0 0 118px;height:48px}
+  .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgb(9,17,30)}
   .st.xo,.st.xo2{display:flex}
   nav{padding:4px 6px;height:62px;flex-direction:row;align-items:center;overflow-x:auto;scrollbar-width:none;border-right:0}
-  .navl{flex-direction:row;overflow:visible;gap:4px}
-  .navf{display:flex;border-top:0;padding-top:0;margin-left:4px;padding-left:6px;border-left:1px solid var(--bdr)}
+  .navl{flex:none;flex-direction:row;overflow:visible;gap:4px}
+  .navf{display:flex;border-top:0;padding-top:0;margin-left:4px;padding-left:6px;border-left:1px solid var(--bdr);position:sticky;right:0;z-index:1;background:rgb(10,19,33);box-shadow:8px 0 0 rgb(10,19,33)}
   nav button{flex:0 0 auto;flex-direction:column;justify-content:center;gap:2px;width:auto;min-width:64px;min-height:48px;padding:4px 8px;font-size:10.5px}
   nav button[aria-current=true]{box-shadow:inset 0 -3px 0 var(--sun)}
   nav .ngl{margin-top:0;border-top:0}
