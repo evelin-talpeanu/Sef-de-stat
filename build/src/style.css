@@ -562,3 +562,6 @@ nav button{font-size:11.5px;letter-spacing:.05em;padding:6px 10px;box-shadow:non
 .siege{font-size:17px;padding:9px 20px;gap:10px}
 .hero h1{font-size:clamp(44px,4.6vw,68px);font-weight:800}
 @media(max-width:820px){.hero h1{font-size:44px}}
+/* editor: tipul și modelul */
+.nr.eda.tip{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1.4fr) auto}.eda.tip label{grid-column:auto}
+@container pan (max-width:560px){.nr.eda.tip{grid-template-columns:auto minmax(0,1fr)}.eda.tip button{grid-column:2;justify-self:end}}
